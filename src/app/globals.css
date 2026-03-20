@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+html {
+  font-size: 85%; /* 13.6px base — compact layout */
+}
+
+:root {
+  /* Override Tailwind blue palette with brand color #00A5FF */
+  --color-blue-50: #edf5ff !important;
+  --color-blue-100: #b3e0ff !important;
+  --color-blue-200: #80cbff !important;
+  --color-blue-300: #4db6ff !important;
+  --color-blue-400: #1aa1ff !important;
+  --color-blue-500: #00A5FF !important;
+  --color-blue-600: #00A5FF !important;
+  --color-blue-700: #0084cc !important;
+  --color-blue-800: #006399 !important;
+  --color-blue-900: #004266 !important;
+
+  --color-primary: #00A5FF;
+  --color-primary-dark: #0082cc;
+  --color-secondary: #e02424;
+  --color-accent: #0e9f6e;
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f9fafb;
+  --color-text: #111827;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+button,
+[role="button"],
+label[class*="cursor"],
+a {
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════
+   Blog prose styles — visual hierarchy
+   ═══════════════════════════════════════════ */
+
+/* h2 — Section headers with blue accent */
+.prose h2 {
+  border-left: 4px solid var(--color-blue-500);
+  padding-left: 0.75rem;
+  background: linear-gradient(to right, var(--color-blue-50), transparent);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+/* h3 — Subsection headers with bottom border */
+.prose h3 {
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.4rem;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+/* h4 — Subtle accent */
+.prose h4 {
+  color: var(--color-blue-700);
+  margin-top: 1.5rem;
+}
+
+/* pre blocks — dark terminal look with blue accent */
+.prose pre {
+  background: #1f2937 !important;
+  color: #f3f4f6 !important;
+  border-left: 4px solid var(--color-blue-500);
+  border-radius: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+/* Inline code */
+.prose code:not(pre code) {
+  background: var(--color-blue-50);
+  color: var(--color-blue-800);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+/* Tables — professional styling */
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.prose thead th {
+  background: var(--color-blue-600) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.prose tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.875rem;
+}
+
+.prose tbody tr:nth-child(even) {
+  background: var(--color-blue-50);
+}
+
+.prose tbody tr:hover {
+  background: var(--color-blue-100);
+}
+
+/* Lists — blue markers + better spacing */
+.prose ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose ul > li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-blue-500);
+}
+
+.prose ol > li {
+  margin-bottom: 0.5rem;
+}
+
+.prose ol > li::marker {
+  color: var(--color-blue-600);
+  font-weight: 700;
+}
+
+/* Strong inside lists — blue accent */
+.prose li strong {
+  color: var(--color-blue-800);
+}
+
+/* Blockquotes — prominent styling */
+.prose blockquote {
+  border-left: 4px solid var(--color-blue-400);
+  background: var(--color-blue-50);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 1rem 1.25rem;
+  font-style: italic;
+  color: #374151;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+/* Links — subtle underline offset */
+.prose a {
+  color: var(--color-blue-600);
+  text-decoration: underline;
+  text-decoration-color: var(--color-blue-200);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--color-blue-600);
+}
+
+/* Horizontal rules */
+.prose hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, var(--color-blue-200), transparent);
+  margin: 2rem 0;
+}

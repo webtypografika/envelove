@@ -1,0 +1,182 @@
+{
+  "printy-4910": {
+    "name": "Trodat Printy 4910",
+    "description": "Αυτόματη σφραγίδα 1 γραμμής. Ιδανική για μία λεξη πχ \"εξοφληθει\", \"approved\" κτλ..",
+    "price": 15,
+    "image": "/images/stamps/printy-4910.jpg",
+    "widthMm": 26,
+    "heightMm": 9,
+    "maxLines": 3
+  },
+  "printy-4911": {
+    "name": "Trodat Printy 4911",
+    "description": "Αυτόματη σφραγίδα 3 γραμμών. Η πιο δημοφιλής επιλογή.",
+    "price": 16,
+    "image": "/images/stamps/printy-4911.jpg",
+    "widthMm": 38,
+    "heightMm": 14,
+    "maxLines": 3
+  },
+  "printy-4912": {
+    "name": "Trodat Printy 4912",
+    "description": "Αυτόματη σφραγίδα 5 γραμμών. Για εταιρείες και επαγγελματίες.",
+    "price": 19,
+    "image": "/images/stamps/printy-4912.jpg",
+    "widthMm": 47,
+    "heightMm": 18,
+    "maxLines": 5
+  },
+  "printy-4913": {
+    "name": "Trodat Printy 4913",
+    "description": "Αυτόματη σφραγίδα 7 γραμμών. Μεγάλη επιφάνεια αποτύπωσης.",
+    "price": 22,
+    "image": "/images/stamps/printy-4913.jpg",
+    "widthMm": 58,
+    "heightMm": 22,
+    "maxLines": 7
+  },
+  "printy-4914": {
+    "name": "Trodat Printy 4914",
+    "description": "Αυτόματη σφραγίδα 8 γραμμών. Για πλήρη εταιρικά στοιχεία.",
+    "price": 25,
+    "image": "/images/stamps/printy-4914.jpg",
+    "widthMm": 64,
+    "heightMm": 26,
+    "maxLines": 8
+  },
+  "printy-4915": {
+    "name": "Trodat Printy 4915",
+    "description": "Αυτόματη σφραγίδα 8 γραμμών. Η μεγαλύτερη ορθογώνια.",
+    "price": 28,
+    "image": "/images/stamps/printy-4915.jpg",
+    "widthMm": 70,
+    "heightMm": 25,
+    "maxLines": 8
+  },
+  "printy-4926": {
+    "name": "Trodat Printy 4926",
+    "description": "Μεγάλη αυτόματη σφραγίδα 10 γραμμών. Για λογότυπα και πολλά στοιχεία.",
+    "price": 32,
+    "image": "/images/stamps/printy-4926.jpg",
+    "widthMm": 75,
+    "heightMm": 38,
+    "maxLines": 10
+  },
+  "printy-4630": {
+    "name": "Trodat Printy 4630",
+    "description": "Στρογγυλή σφραγίδα Ø30mm. Για εταιρικές σφραγίδες.",
+    "price": 29,
+    "image": "/images/stamps/printy-4630.jpg",
+    "widthMm": 30,
+    "heightMm": 30,
+    "maxLines": 1
+  },
+  "printy-4642": {
+    "name": "Trodat Printy 4642",
+    "description": "Στρογγυλή σφραγίδα Ø42mm. Η πιο δημοφιλής στρογγυλή.",
+    "price": 32,
+    "image": "/images/stamps/printy-4642.jpg",
+    "widthMm": 42,
+    "heightMm": 42,
+    "maxLines": 1
+  },
+  "printy-46050": {
+    "name": "Trodat Printy 46050",
+    "description": "Στρογγυλή σφραγίδα Ø50mm. Μεγάλη στρογγυλή.",
+    "price": 38,
+    "image": "/images/stamps/printy-46050.jpg",
+    "widthMm": 50,
+    "heightMm": 50,
+    "maxLines": 1
+  },
+  "mobile-9411": {
+    "name": "Trodat Mobile 9411",
+    "description": "Σφραγίδα τσέπης 4 γραμμών. Συμπαγής και πρακτική.",
+    "price": 19,
+    "image": "/images/stamps/mobile-9411.jpg",
+    "widthMm": 38,
+    "heightMm": 14,
+    "maxLines": 3
+  },
+  "mobile-9413": {
+    "name": "Trodat Mobile 9413",
+    "description": "Σφραγίδα τσέπης 7 γραμμών. Χωράει πλήρη στοιχεία.",
+    "price": 27,
+    "image": "/images/stamps/mobile-9413.jpg",
+    "widthMm": 58,
+    "heightMm": 22,
+    "maxLines": 7
+  },
+  "pocket-9511": {
+    "name": "Trodat Pocket 9511",
+    "description": "Σφραγίδα τσέπης 3 γραμμών. Μικρή και κομψή.",
+    "price": 20,
+    "image": "/images/stamps/pocket-9511.jpg",
+    "widthMm": 38,
+    "heightMm": 14,
+    "maxLines": 3
+  },
+  "pocket-9512": {
+    "name": "Trodat Pocket 9512",
+    "description": "Σφραγίδα τσέπης 5 γραμμών. Ιδανική για επαγγελματίες εν κινήσει.",
+    "price": 23,
+    "image": "/images/stamps/pocket-9512.jpg",
+    "widthMm": 47,
+    "heightMm": 18,
+    "maxLines": 5
+  },
+  "printy-4921": {
+    "name": "Trodat Printy 4921",
+    "description": "Τετράγωνη σφραγίδα 12×12mm.",
+    "price": 16,
+    "image": "/images/stamps/printy-4921.jpg",
+    "widthMm": 12,
+    "heightMm": 12,
+    "maxLines": 1
+  },
+  "printy-4922": {
+    "name": "Trodat Printy 4922",
+    "description": "Τετράγωνη σφραγίδα 20×20mm.",
+    "price": 22,
+    "image": "/images/stamps/printy-4922.jpg",
+    "widthMm": 20,
+    "heightMm": 20,
+    "maxLines": 1
+  },
+  "printy-4923": {
+    "name": "Trodat Printy 4923",
+    "description": "Τετράγωνη σφραγίδα 30×30mm.",
+    "price": 25,
+    "image": "/images/stamps/printy-4923.jpg",
+    "widthMm": 30,
+    "heightMm": 30,
+    "maxLines": 1
+  },
+  "printy-4924": {
+    "name": "Trodat Printy 4924",
+    "description": "Τετράγωνη σφραγίδα 40×40mm. Η μεγαλύτερη τετράγωνη.",
+    "price": 29,
+    "image": "/images/stamps/printy-4924.jpg",
+    "widthMm": 40,
+    "heightMm": 40,
+    "maxLines": 1
+  },
+  "smart-silver": {
+    "name": "Goldring Smart Silver",
+    "description": "Σφραγίδα-στυλό σε ασημί χρώμα. Κομψή και πρακτική.",
+    "price": 48,
+    "image": "/images/stamps/smart-silver.jpg",
+    "widthMm": 33,
+    "heightMm": 8,
+    "maxLines": 1
+  },
+  "smart-black-mat": {
+    "name": "Goldring Smart Black Mat",
+    "description": "Σφραγίδα-στυλό σε μαύρο ματ. Μοντέρνο design.",
+    "price": 49,
+    "image": "/images/stamps/smart-black-mat.jpg",
+    "widthMm": 33,
+    "heightMm": 8,
+    "maxLines": 1
+  }
+}

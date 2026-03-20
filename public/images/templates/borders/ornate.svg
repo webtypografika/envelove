@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#000000" stroke-width="1.5">
+  <!-- Outer border -->
+  <rect x="4" y="4" width="56" height="56"/>
+  <!-- Inner border -->
+  <rect x="8" y="8" width="48" height="48"/>
+  <!-- Corner ornaments - top left -->
+  <path d="M4 4l6 6M4 10l6-6" stroke-width="2"/>
+  <circle cx="7" cy="7" r="2" fill="#000000" stroke="none"/>
+  <!-- Corner ornaments - top right -->
+  <path d="M60 4l-6 6M60 10l-6-6" stroke-width="2"/>
+  <circle cx="57" cy="7" r="2" fill="#000000" stroke="none"/>
+  <!-- Corner ornaments - bottom left -->
+  <path d="M4 60l6-6M4 54l6 6" stroke-width="2"/>
+  <circle cx="7" cy="57" r="2" fill="#000000" stroke="none"/>
+  <!-- Corner ornaments - bottom right -->
+  <path d="M60 60l-6-6M60 54l-6 6" stroke-width="2"/>
+  <circle cx="57" cy="57" r="2" fill="#000000" stroke="none"/>
+  <!-- Edge ornaments -->
+  <circle cx="32" cy="4" r="1.5" fill="#000000" stroke="none"/>
+  <circle cx="32" cy="60" r="1.5" fill="#000000" stroke="none"/>
+  <circle cx="4" cy="32" r="1.5" fill="#000000" stroke="none"/>
+  <circle cx="60" cy="32" r="1.5" fill="#000000" stroke="none"/>
+</svg>

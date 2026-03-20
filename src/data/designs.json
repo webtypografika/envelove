@@ -1,0 +1,302 @@
+{
+  "categories": [
+    {
+      "id": "medical",
+      "label": "Ιατρικά",
+      "order": 0
+    },
+    {
+      "id": "legal",
+      "label": "Νομικά",
+      "order": 1
+    },
+    {
+      "id": "business",
+      "label": "Επιχειρήσεις",
+      "order": 2
+    },
+    {
+      "id": "icons",
+      "label": "Εικονίδια",
+      "order": 3
+    },
+    {
+      "id": "borders",
+      "label": "Πλαίσια",
+      "order": 4
+    },
+    {
+      "id": "logos",
+      "label": "Λογότυπα",
+      "order": 5
+    },
+    {
+      "id": "-",
+      "label": "Εθνόσημα",
+      "order": 6
+    },
+    {
+      "id": "shapes-fill",
+      "label": "Γεμάτα σχέδια",
+      "order": 7
+    }
+  ],
+  "designs": [
+    {
+      "id": "med-caduceus",
+      "name": "Κηρύκειο",
+      "category": "medical",
+      "src": "/images/designs/medical/caduceus.svg",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "med-cross",
+      "name": "Σταυρός",
+      "category": "medical",
+      "src": "/images/designs/medical/cross.svg",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "med-stethoscope",
+      "name": "Στηθοσκόπιο",
+      "category": "medical",
+      "src": "/images/designs/medical/stethoscope.svg",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "legal-scales",
+      "name": "Ζυγαριά",
+      "category": "legal",
+      "src": "/images/designs/legal/scales.svg",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "legal-gavel",
+      "name": "Σφυρί",
+      "category": "legal",
+      "src": "/images/designs/legal/gavel.svg",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "biz-handshake",
+      "name": "Χειραψία",
+      "category": "business",
+      "src": "/images/designs/business/handshake.svg",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "biz-building",
+      "name": "Κτίριο",
+      "category": "business",
+      "src": "/images/designs/business/building.svg",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "icon-phone",
+      "name": "Τηλέφωνο",
+      "category": "icons",
+      "src": "/images/designs/icons/phone.svg",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "icon-email",
+      "name": "Email",
+      "category": "icons",
+      "src": "/images/designs/icons/email.svg",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "icon-globe",
+      "name": "Ιστοσελίδα",
+      "category": "icons",
+      "src": "/images/designs/icons/globe.svg",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "icon-pin",
+      "name": "Τοποθεσία",
+      "category": "icons",
+      "src": "/images/designs/icons/pin.svg",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "icon-circle",
+      "name": "Κύκλος",
+      "category": "icons",
+      "src": "/images/designs/icons/circle.svg",
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "border-single",
+      "name": "Μονό πλαίσιο",
+      "category": "borders",
+      "src": "/images/designs/borders/single.svg",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "border-rectangle",
+      "name": "Παραλληλόγραμμο",
+      "category": "borders",
+      "src": "/images/designs/borders/rectangle.svg",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "border-simple",
+      "name": "Διπλό πλαίσιο",
+      "category": "borders",
+      "src": "/images/designs/borders/simple.svg",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "border-ornate",
+      "name": "Διακοσμητικό",
+      "category": "borders",
+      "src": "/images/designs/borders/ornate.svg",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "border-circle",
+      "name": "Κύκλος",
+      "category": "borders",
+      "src": "/images/designs/borders/circle.svg",
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "logo-star",
+      "name": "Αστέρι",
+      "category": "logos",
+      "src": "/images/designs/logos/star.svg",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "logo-shield",
+      "name": "Ασπίδα",
+      "category": "logos",
+      "src": "/images/designs/logos/shield.svg",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "--εθνόσημο-1-1773127954420",
+      "name": "Εθνόσημο 1",
+      "category": "-",
+      "src": "/images/designs/-/εθνόσημο-1-1773127954420.svg",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "--εθνοσυμο-2-1773128033025",
+      "name": "Εθνοσυμο 2",
+      "category": "-",
+      "src": "/images/designs/-/εθνοσυμο-2-1773128033025.svg",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "--artboard-1-copy-3-1773128364918",
+      "name": "Εθνοσυμο 3",
+      "category": "-",
+      "src": "/images/designs/-/artboard-1-copy-3-1773128364918.svg",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "--artboard-1-copy-4-1773128364938",
+      "name": "Εθνοσυμο 4",
+      "category": "-",
+      "src": "/images/designs/-/artboard-1-copy-4-1773128364938.svg",
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "--artboard-1-copy-5-1773128364959",
+      "name": "Εθνοσυμο 5",
+      "category": "-",
+      "src": "/images/designs/-/artboard-1-copy-5-1773128364959.svg",
+      "enabled": true,
+      "order": 5
+    },
+    {
+      "id": "--artboard-1-copy-1773128364978",
+      "name": "Εθνοσυμο 6",
+      "category": "-",
+      "src": "/images/designs/-/artboard-1-copy-1773128364978.svg",
+      "enabled": true,
+      "order": 6
+    },
+    {
+      "id": "--artboard-1-1773128364996",
+      "name": "Εθνοσυμο 7",
+      "category": "-",
+      "src": "/images/designs/-/artboard-1-1773128364996.svg",
+      "enabled": true,
+      "order": 7
+    },
+    {
+      "id": "--v-1773128365013",
+      "name": "Εθνοσυμο 8",
+      "category": "-",
+      "src": "/images/designs/-/v-1773128365013.svg",
+      "enabled": true,
+      "order": 8
+    },
+    {
+      "id": "shapes-fill-artboard-1-1773153742208",
+      "name": "τετράγωνο Fill",
+      "category": "shapes-fill",
+      "src": "/images/designs/shapes-fill/artboard-1-1773153742208.svg",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "shapes-fill-artboard-1-copy-2-1773153742228",
+      "name": "παραληλόγραμμο Fill",
+      "category": "shapes-fill",
+      "src": "/images/designs/shapes-fill/artboard-1-copy-2-1773153742228.svg",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "shapes-fill-artboard-1-copy-3-1773153742249",
+      "name": "Εξώγωνο Fill",
+      "category": "shapes-fill",
+      "src": "/images/designs/shapes-fill/artboard-1-copy-3-1773153742249.svg",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "shapes-fill-artboard-1-copy-4-1773153742270",
+      "name": "Τρίγωνο Fill",
+      "category": "shapes-fill",
+      "src": "/images/designs/shapes-fill/artboard-1-copy-4-1773153742270.svg",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "shapes-fill-artboard-1-copy-1773153742288",
+      "name": "Κύκλος Fill",
+      "category": "shapes-fill",
+      "src": "/images/designs/shapes-fill/artboard-1-copy-1773153742288.svg",
+      "enabled": true,
+      "order": 4
+    }
+  ]
+}

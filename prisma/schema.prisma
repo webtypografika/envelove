@@ -1,0 +1,228 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Settings ─────────────────────────────────────────────
+
+model Setting {
+  key   String @id
+  value String
+}
+
+// ─── Canvas Templates ────────────────────────────────────
+
+model CanvasTemplate {
+  stampModelId String   @id
+  canvasJson   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ─── Designs ─────────────────────────────────────────────
+
+model DesignCategory {
+  id    String @id
+  label String
+  order Int    @default(0)
+}
+
+model Design {
+  id       String  @id
+  name     String
+  category String
+  src      String
+  enabled  Boolean @default(true)
+  order    Int     @default(0)
+}
+
+// ─── Fonts ───────────────────────────────────────────────
+
+model Font {
+  id             String  @id @default(cuid())
+  name           String  @unique
+  category       String  @default("sans-serif")
+  regular        String?
+  medium         String?
+  bold           String?
+  italic         String?
+  variableWeight String?
+  enabled        Boolean @default(true)
+  minFontPt      Int     @default(6)
+  maxStretchPct  Int     @default(100)
+  builtIn        Boolean @default(false)
+  defaultWeight  String  @default("normal")
+  order          Int     @default(0)
+}
+
+// ─── Product Overrides ───────────────────────────────────
+
+model ProductOverride {
+  stampModelId String   @id
+  data         String   // JSON blob with override fields
+  updatedAt    DateTime @updatedAt
+}
+
+// ─── Customers ───────────────────────────────────────────
+
+model Customer {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String
+  phone         String?
+  company       String?
+  afm           String?  // ΑΦΜ (Greek tax ID)
+  doy           String?  // ΔΟΥ (tax office)
+  address       String?
+  city          String?
+  postalCode    String?
+  sessionToken  String?  // Active session token (for cookie validation)
+  lastLoginAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  orders       Order[]
+  carts        Cart[]
+  magicTokens  MagicToken[]
+  savedDesigns SavedDesign[]
+}
+
+model MagicToken {
+  id         String    @id @default(cuid())
+  token      String    @unique
+  customerId String
+  customer   Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+// ─── Cart ────────────────────────────────────────────────
+
+model Cart {
+  id         String     @id @default(cuid())
+  customerId String?
+  sessionId  String?    @unique // for guest users
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  customer Customer?  @relation(fields: [customerId], references: [id])
+  items    CartItem[]
+
+  @@index([customerId])
+  @@index([sessionId])
+}
+
+model CartItem {
+  id           String  @id @default(cuid())
+  cartId       String
+  stampModelId String  // references static stamp model ID
+  quantity     Int     @default(1)
+  designSvg    String? // SVG with text elements (editable fonts)
+  printSvg     String? // SVG with text converted to outlines (paths)
+  canvasJson   String? // Fabric.js canvas JSON for re-editing
+  inkColor     String?
+  bodyColor    String?
+  metalColor   String? // for signs: "silver" | "gold"
+  withWood       Boolean @default(false) // for signs
+  designService  Boolean @default(false)
+  unitPrice      Float
+
+  cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+  @@index([cartId])
+}
+
+// ─── Orders ──────────────────────────────────────────────
+
+model Order {
+  id              String   @id @default(cuid())
+  orderNumber     String   @unique // human-readable: STG-20260309-001
+  customerId      String?
+  status          String   @default("pending") // pending, processing, completed, cancelled
+  paymentMethod   String?  // vivawallet, paypal, cod, bank_transfer
+  shippingMethod  String   @default("courier") // courier, pickup
+  paymentStatus   String   @default("pending") // pending, paid, failed
+  paymentId       String?  // external payment reference
+
+  subtotal        Float
+  shippingCost    Float    @default(0)
+  codFee          Float    @default(0)
+  totalAmount     Float
+
+  // Shipping
+  shippingName    String?
+  shippingAddress String?
+  shippingCity    String?
+  shippingZip     String?
+  shippingPhone   String?
+
+  // Billing (if different)
+  billingName     String?
+  billingAfm      String?
+  billingDoy      String?
+  billingAddress  String?
+
+  // Integrations
+  elorusInvoiceId String?
+  courierVoucher  String?
+  trackingNumber  String?
+  courierService  String?  // elta, acs, etc.
+
+  notes           String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  customer Customer?   @relation(fields: [customerId], references: [id])
+  items    OrderItem[]
+
+  @@index([customerId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  stampModelId String
+  quantity     Int     @default(1)
+  designSvg    String?
+  printSvg     String?
+  canvasJson   String? // Fabric.js canvas JSON for re-editing
+  inkColor     String?
+  bodyColor    String?
+  metalColor   String?
+  withWood       Boolean @default(false)
+  designService  Boolean @default(false)
+  unitPrice      Float
+  totalPrice     Float
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+// ─── Saved Designs ────────────────────────────────────────
+
+model SavedDesign {
+  id           String   @id @default(cuid())
+  customerId   String
+  name         String
+  stampModelId String
+  designSvg    String?
+  printSvg     String?
+  inkColor     String?
+  bodyColor    String?
+  metalColor   String?
+  withWood     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  @@index([customerId])
+}

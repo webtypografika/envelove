@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#000000">
+  <!-- Main building -->
+  <rect x="14" y="10" width="36" height="50" rx="1"/>
+  <!-- Windows row 1 -->
+  <rect x="20" y="16" width="6" height="6" rx="0.5" fill="white"/>
+  <rect x="29" y="16" width="6" height="6" rx="0.5" fill="white"/>
+  <rect x="38" y="16" width="6" height="6" rx="0.5" fill="white"/>
+  <!-- Windows row 2 -->
+  <rect x="20" y="26" width="6" height="6" rx="0.5" fill="white"/>
+  <rect x="29" y="26" width="6" height="6" rx="0.5" fill="white"/>
+  <rect x="38" y="26" width="6" height="6" rx="0.5" fill="white"/>
+  <!-- Windows row 3 -->
+  <rect x="20" y="36" width="6" height="6" rx="0.5" fill="white"/>
+  <rect x="29" y="36" width="6" height="6" rx="0.5" fill="white"/>
+  <rect x="38" y="36" width="6" height="6" rx="0.5" fill="white"/>
+  <!-- Door -->
+  <rect x="27" y="48" width="10" height="12" rx="1" fill="white"/>
+  <!-- Ground -->
+  <rect x="4" y="58" width="56" height="2" rx="0.5"/>
+</svg>

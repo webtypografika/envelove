@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#000000">
+  <!-- Pin shape -->
+  <path d="M32 58L16 34a18 18 0 1 1 32 0z"/>
+  <!-- Inner circle (cutout) -->
+  <circle cx="32" cy="24" r="8" fill="white"/>
+</svg>

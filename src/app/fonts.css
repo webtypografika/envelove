@@ -1,0 +1,56 @@
+/* Custom fonts for stamp editor */
+
+@font-face { font-family: "5 Years Old"; src: url("/fonts/AC-5yearsold_unicode.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "After Diet"; src: url("/fonts/AC-AfterDiet_Unicode.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "Angry Joe"; src: url("/fonts/AC-AngryJoe.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "Around"; src: url("/fonts/AC-Around_unicode.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "Bad Kitty"; src: url("/fonts/AC-BadKitty.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "Big In Japan"; src: url("/fonts/AC-BigInJapan.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "Nixie"; src: url("/fonts/AC-Nixie.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Advent Pro"; src: url("/fonts/AdventPro-VariableFont_wdth,wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Advent Pro"; src: url("/fonts/AdventPro-Italic-VariableFont_wdth,wght.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+@font-face { font-family: "Alexander"; src: url("/fonts/Alexander.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Arima"; src: url("/fonts/Arima-VariableFont_wght.ttf") format("truetype"); font-weight: 100 700; font-display: swap; }
+
+@font-face { font-family: "Comfortaa"; src: url("/fonts/Comfortaa-VariableFont_wght.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+
+@font-face { font-family: "Gidole"; src: url("/fonts/Gidole-Regular.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Literata"; src: url("/fonts/Literata-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("/fonts/Literata-Italic-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 200 900; font-style: italic; font-display: swap; }
+
+@font-face { font-family: "Llawysgrifen"; src: url("/fonts/Llawysgrifen.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Mansalva"; src: url("/fonts/Mansalva-Regular.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Margot"; src: url("/fonts/Margot Bold.ttf") format("truetype"); font-weight: bold; font-display: swap; }
+@font-face { font-family: "Margot SC"; src: url("/fonts/Margot Small Capitals.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "Margot Xtrafette"; src: url("/fonts/Margot Xtrafette.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Miama"; src: url("/fonts/Miama.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Mynerve"; src: url("/fonts/Mynerve-Regular.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Phorssa"; src: url("/fonts/Phorssa.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Romance Fatal"; src: url("/fonts/RomanceFatalW1G.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Sofia Sans Condensed"; src: url("/fonts/SofiaSansCondensed-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Sofia Sans Condensed"; src: url("/fonts/SofiaSansCondensed-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+@font-face { font-family: "Zen Kurenaido"; src: url("/fonts/ZenKurenaido-Regular.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+
+@font-face { font-family: "Zen Maru Gothic"; src: url("/fonts/ZenMaruGothic-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url("/fonts/ZenMaruGothic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url("/fonts/ZenMaruGothic-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url("/fonts/ZenMaruGothic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url("/fonts/ZenMaruGothic-Black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+
+@font-face { font-family: "Segoe Print"; src: url("/fonts/segoepr.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "Segoe Print"; src: url("/fonts/segoeprb.ttf") format("truetype"); font-weight: bold; font-display: swap; }
+
+@font-face { font-family: "Segoe Script"; src: url("/fonts/segoesc.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "Segoe Script"; src: url("/fonts/segoescb.ttf") format("truetype"); font-weight: bold; font-display: swap; }
