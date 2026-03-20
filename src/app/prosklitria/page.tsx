@@ -19,7 +19,8 @@ export const metadata: Metadata = {
 const categories: { key: InvitationCategory }[] = [
   { key: "gamou" },
   { key: "vaptisis" },
-  { key: "arravona" },
+  { key: "paidiko" },
+  { key: "etairiki" },
 ];
 
 export default async function ProsklitiriaPage() {
@@ -42,13 +43,13 @@ export default async function ProsklitiriaPage() {
             <Link
               key={cat.key}
               href={`/prosklitria/${categorySlug[cat.key]}`}
-              className="bg-white rounded-xl border border-gray-200 hover:border-rose-300 hover:shadow-lg transition group overflow-hidden flex flex-col"
+              className="bg-white rounded-xl border border-gray-200 hover:border-teal-300 hover:shadow-lg transition group overflow-hidden flex flex-col"
             >
-              <div className="bg-rose-50 h-48 flex items-center justify-center p-4">
-                <span className="text-rose-300 text-6xl">&#9825;</span>
+              <div className="bg-teal-50 h-48 flex items-center justify-center p-4">
+                <span className="text-teal-300 text-6xl">&#9825;</span>
               </div>
               <div className="p-6 flex flex-col flex-1">
-                <h2 className="text-xl font-semibold text-gray-900 group-hover:text-rose-600 mb-2">
+                <h2 className="text-xl font-semibold text-gray-900 group-hover:text-teal-600 mb-2">
                   {categoryLabels[cat.key]}
                 </h2>
                 <p className="text-gray-500 text-sm mb-3 flex-1">
@@ -59,7 +60,7 @@ export default async function ProsklitiriaPage() {
                     {models.length} σχέδια
                   </span>
                   {minPrice > 0 && (
-                    <span className="text-sm font-semibold text-rose-600">
+                    <span className="text-sm font-semibold text-teal-600">
                       από €{minPrice}/τεμ.
                     </span>
                   )}

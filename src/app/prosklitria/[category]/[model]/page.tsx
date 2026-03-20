@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { invitationModels, categoryLabels, slugToCategory, categorySlug } from "@/data/stamps";
 import { getProduct, getProducts } from "@/data/get-products";
+import { EditorSection } from "@/components/editor/EditorSection";
 
 export const revalidate = 3600;
 
@@ -82,17 +83,17 @@ export default async function ProductPage({
     <div className="mx-auto max-w-7xl px-4 py-12">
       {/* Breadcrumb */}
       <nav className="text-sm text-gray-400 mb-6">
-        <Link href="/" className="hover:text-rose-500">
+        <Link href="/" className="hover:text-teal-500">
           Αρχική
         </Link>
         {" / "}
-        <Link href="/prosklitria" className="hover:text-rose-500">
+        <Link href="/prosklitria" className="hover:text-teal-500">
           Προσκλητήρια
         </Link>
         {" / "}
         <Link
           href={`/prosklitria/${catSlug}`}
-          className="hover:text-rose-500"
+          className="hover:text-teal-500"
         >
           {categoryLabels[product.category]}
         </Link>
@@ -103,7 +104,7 @@ export default async function ProductPage({
       {/* Product layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* Image */}
-        <div className="bg-rose-50 rounded-xl flex items-center justify-center p-8 min-h-[400px]">
+        <div className="bg-teal-50 rounded-xl flex items-center justify-center p-8 min-h-[400px]">
           {product.image ? (
             <Image
               src={product.image}
@@ -114,7 +115,7 @@ export default async function ProductPage({
               priority
             />
           ) : (
-            <span className="text-rose-300 text-[120px]">&#9825;</span>
+            <span className="text-teal-300 text-[120px]">&#9825;</span>
           )}
         </div>
 
@@ -123,7 +124,7 @@ export default async function ProductPage({
           <h1 className="text-3xl font-bold text-gray-800 mb-2">
             {product.name}
           </h1>
-          <p className="text-rose-600 text-sm font-medium mb-4">
+          <p className="text-teal-600 text-sm font-medium mb-4">
             {categoryLabels[product.category]}
           </p>
           <p className="text-gray-600 leading-relaxed mb-6">
@@ -133,7 +134,7 @@ export default async function ProductPage({
           {/* Price */}
           <div className="bg-gray-50 rounded-lg p-4 mb-6">
             <div className="flex items-baseline gap-2 mb-1">
-              <span className="text-3xl font-bold text-rose-600">
+              <span className="text-3xl font-bold text-teal-600">
                 €{product.price}
               </span>
               <span className="text-gray-500">/τεμάχιο</span>
@@ -159,18 +160,19 @@ export default async function ProductPage({
             </div>
           </div>
 
-          {/* CTA */}
-          <Link
-            href="/epikoinonia"
-            className="inline-block bg-rose-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-rose-700 transition w-full text-center text-lg"
-          >
-            Ζητήστε Προσφορά
-          </Link>
-          <p className="text-xs text-gray-400 mt-2 text-center">
-            Επικοινωνήστε μαζί μας με τα στοιχεία σας για εξατομικευμένη προσφορά
-          </p>
         </div>
       </div>
+
+      {/* Editor section */}
+      <section className="mt-16 border-t border-gray-200 pt-12">
+        <h2 className="text-2xl font-bold text-gray-600 mb-2">
+          Σχεδιάστε την πρόσκλησή σας
+        </h2>
+        <p className="text-gray-500 mb-8">
+          Προσθέστε κείμενο, επιλέξτε γραμματοσειρά και χρώματα. Αυτό που βλέπετε είναι αυτό που θα εκτυπωθεί.
+        </p>
+        <EditorSection productName={product.name} />
+      </section>
 
       {/* Related products */}
       {relatedProducts.length > 0 && (
@@ -183,9 +185,9 @@ export default async function ProductPage({
               <Link
                 key={related.id}
                 href={`/prosklitria/${categorySlug[related.category]}/${related.slug}`}
-                className="bg-white rounded-xl border border-gray-200 hover:border-rose-300 hover:shadow-lg transition group overflow-hidden flex flex-col"
+                className="bg-white rounded-xl border border-gray-200 hover:border-teal-300 hover:shadow-lg transition group overflow-hidden flex flex-col"
               >
-                <div className="relative bg-rose-50 h-44 flex items-center justify-center">
+                <div className="relative bg-teal-50 h-44 flex items-center justify-center">
                   {related.image ? (
                     <Image
                       src={related.image}
@@ -195,14 +197,14 @@ export default async function ProductPage({
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   ) : (
-                    <span className="text-rose-300 text-4xl">&#9825;</span>
+                    <span className="text-teal-300 text-4xl">&#9825;</span>
                   )}
                 </div>
                 <div className="p-4">
-                  <h3 className="font-semibold text-gray-900 group-hover:text-rose-600 mb-1">
+                  <h3 className="font-semibold text-gray-900 group-hover:text-teal-600 mb-1">
                     {related.name}
                   </h3>
-                  <span className="text-rose-600 font-bold">€{related.price}/τεμ.</span>
+                  <span className="text-teal-600 font-bold">€{related.price}/τεμ.</span>
                 </div>
               </Link>
             ))}

@@ -57,18 +57,18 @@ export default async function CategoryPage({
     <div className="mx-auto max-w-7xl px-4 py-12">
       {/* Breadcrumb */}
       <nav className="text-sm text-gray-400 mb-6">
-        <Link href="/" className="hover:text-rose-500">
+        <Link href="/" className="hover:text-teal-500">
           Αρχική
         </Link>
         {" / "}
-        <Link href="/prosklitria" className="hover:text-rose-500">
+        <Link href="/prosklitria" className="hover:text-teal-500">
           Προσκλητήρια
         </Link>
         {" / "}
         <span className="text-gray-700">{categoryLabels[catKey]}</span>
       </nav>
 
-      <h1 className="text-3xl md:text-4xl font-bold mb-3 text-rose-600">
+      <h1 className="text-3xl md:text-4xl font-bold mb-3 text-teal-600">
         {categoryLabels[catKey]}
       </h1>
       <p className="text-gray-500 text-lg mb-10 max-w-2xl">
@@ -80,9 +80,9 @@ export default async function CategoryPage({
           <Link
             key={model.id}
             href={`/prosklitria/${slug}/${model.slug}`}
-            className="bg-white rounded-xl border border-gray-200 hover:border-rose-300 hover:shadow-lg transition group overflow-hidden flex flex-col"
+            className="bg-white rounded-xl border border-gray-200 hover:border-teal-300 hover:shadow-lg transition group overflow-hidden flex flex-col"
           >
-            <div className="relative bg-rose-50 h-56 flex items-center justify-center shrink-0">
+            <div className="relative bg-teal-50 h-56 flex items-center justify-center shrink-0">
               {model.image ? (
                 <Image
                   src={model.image}
@@ -92,12 +92,12 @@ export default async function CategoryPage({
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               ) : (
-                <span className="text-rose-300 text-6xl">&#9825;</span>
+                <span className="text-teal-300 text-6xl">&#9825;</span>
               )}
             </div>
 
             <div className="p-6 flex-1 flex flex-col">
-              <h2 className="text-lg font-semibold text-gray-900 group-hover:text-rose-600 mb-1">
+              <h2 className="text-lg font-semibold text-gray-900 group-hover:text-teal-600 mb-1">
                 {model.name}
               </h2>
               <p className="text-gray-500 text-sm mb-3 flex-1 line-clamp-3">
@@ -107,7 +107,7 @@ export default async function CategoryPage({
                 <span className="text-sm text-gray-400">
                   {model.size} — min. {model.minQuantity} τεμ.
                 </span>
-                <span className="text-lg font-bold text-rose-600">
+                <span className="text-lg font-bold text-teal-600">
                   €{model.price}/τεμ.
                 </span>
               </div>

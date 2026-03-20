@@ -14,7 +14,11 @@
     "type": "git",
     "url": "git+https://github.com/webtypografika/envelove.git"
   },
-  "keywords": ["prosklitria", "invitations", "envelove"],
+  "keywords": [
+    "prosklitria",
+    "invitations",
+    "envelove"
+  ],
   "author": "",
   "license": "ISC",
   "type": "module",
@@ -26,6 +30,7 @@
     "@prisma/adapter-pg": "^7.4.2",
     "@prisma/client": "^7.4.2",
     "@tailwindcss/typography": "^0.5.19",
+    "fabric": "^7.2.0",
     "next": "^16.1.6",
     "nodemailer": "^8.0.1",
     "prisma": "^7.4.2",

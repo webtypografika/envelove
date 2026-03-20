@@ -103,33 +103,63 @@ export const invitationModels: InvitationModel[] = [
     includesEnvelope: true,
   },
 
-  // ─── Αρραβώνα ─────────────────────────────────────────
+  // ─── Παιδικό Πάρτυ ──────────────────────────────────
   {
-    id: "arravona-elegant-01",
-    slug: "engagement-elegance",
-    name: "Engagement Elegance",
+    id: "paidiko-safari-01",
+    slug: "safari-adventure",
+    name: "Safari Adventure",
     description:
-      "Κομψό προσκλητήριο αρραβώνα με χρυσές λεπτομέρειες και κλασική τυπογραφία. Foil stamping σε χρυσό.",
-    category: "arravona",
-    price: 2.5,
-    minQuantity: 30,
-    image: "/images/invitations/arravona-elegant-01.jpg",
+      "Διασκεδαστικό προσκλητήριο παιδικού πάρτυ με ζωάκια σαφάρι. Χαρούμενα χρώματα και παιχνιδιάρικο design.",
+    category: "paidiko",
+    price: 1.8,
+    minQuantity: 20,
+    image: "/images/invitations/paidiko-safari-01.jpg",
     size: "A6",
-    paperTypes: ["cotton", "smooth"],
+    paperTypes: ["smooth"],
     includesEnvelope: true,
   },
   {
-    id: "arravona-modern-01",
-    slug: "engagement-modern",
-    name: "Engagement Modern",
+    id: "paidiko-rainbow-01",
+    slug: "rainbow-party",
+    name: "Rainbow Party",
     description:
-      "Μοντέρνο προσκλητήριο αρραβώνα με clean design και bold τυπογραφία. Για ζευγάρια με σύγχρονο γούστο.",
-    category: "arravona",
-    price: 2.3,
-    minQuantity: 30,
-    image: "/images/invitations/arravona-modern-01.jpg",
+      "Πολύχρωμο προσκλητήριο πάρτυ με ουράνιο τόξο και μπαλόνια. Ιδανικό για γενέθλια και γιορτές.",
+    category: "paidiko",
+    price: 1.8,
+    minQuantity: 20,
+    image: "/images/invitations/paidiko-rainbow-01.jpg",
     size: "A6",
+    paperTypes: ["smooth"],
+    includesEnvelope: true,
+  },
+
+  // ─── Εταιρική Πρόσκληση ─────────────────────────────
+  {
+    id: "etairiki-corporate-01",
+    slug: "corporate-elegance",
+    name: "Corporate Elegance",
+    description:
+      "Επαγγελματική πρόσκληση για εταιρικά events, εγκαίνια, παρουσιάσεις. Κομψός σχεδιασμός σε premium χαρτί.",
+    category: "etairiki",
+    price: 2.0,
+    minQuantity: 50,
+    image: "/images/invitations/etairiki-corporate-01.jpg",
+    size: "A5",
     paperTypes: ["smooth", "cotton"],
+    includesEnvelope: true,
+  },
+  {
+    id: "etairiki-modern-01",
+    slug: "corporate-modern",
+    name: "Corporate Modern",
+    description:
+      "Μοντέρνα εταιρική πρόσκληση με minimal design. Ιδανική για conferences, networking events και εκδηλώσεις.",
+    category: "etairiki",
+    price: 2.0,
+    minQuantity: 50,
+    image: "/images/invitations/etairiki-modern-01.jpg",
+    size: "A5",
+    paperTypes: ["smooth", "laid"],
     includesEnvelope: true,
   },
 ];
@@ -142,7 +172,8 @@ export const stampModels = invitationModels;
 export const categorySlug: Record<InvitationCategory, string> = {
   gamou: "gamou",
   vaptisis: "vaptisis",
-  arravona: "arravona",
+  paidiko: "paidiko-party",
+  etairiki: "etairiki",
 };
 
 export const slugToCategory: Record<string, InvitationCategory> = Object.fromEntries(
@@ -152,7 +183,8 @@ export const slugToCategory: Record<string, InvitationCategory> = Object.fromEnt
 export const categoryMetaTitles: Record<string, string> = {
   gamou: "Προσκλητήρια Γάμου — Μοναδικά Σχέδια | Envelove.gr",
   vaptisis: "Προσκλητήρια Βάπτισης — Αγόρι & Κορίτσι | Envelove.gr",
-  arravona: "Προσκλητήρια Αρραβώνα — Κομψά & Μοντέρνα | Envelove.gr",
+  paidiko: "Προσκλήσεις Παιδικού Πάρτυ — Χαρούμενα Σχέδια | Envelove.gr",
+  etairiki: "Εταιρικές Προσκλήσεις — Επαγγελματικά Events | Envelove.gr",
 };
 
 export const categoryMetaDescriptions: Record<string, string> = {
@@ -160,21 +192,26 @@ export const categoryMetaDescriptions: Record<string, string> = {
     "Βρείτε μοναδικά προσκλητήρια γάμου — κλασικά, μοντέρνα, boho, floral. Premium εκτύπωση σε cotton και laid χαρτιά. Αποστολή πανελλαδικά.",
   vaptisis:
     "Προσκλητήρια βάπτισης για αγόρι και κορίτσι. Χαρούμενα σχέδια σε παστέλ αποχρώσεις. Ποιοτική εκτύπωση με ασορτί φάκελο.",
-  arravona:
-    "Κομψά προσκλητήρια αρραβώνα με χρυσές λεπτομέρειες και μοντέρνα σχέδια. Premium χαρτιά, foil stamping, αποστολή πανελλαδικά.",
+  paidiko:
+    "Χαρούμενες προσκλήσεις για παιδικά πάρτυ και γενέθλια. Πολύχρωμα σχέδια που θα ενθουσιάσουν τους μικρούς καλεσμένους.",
+  etairiki:
+    "Επαγγελματικές προσκλήσεις για εταιρικά events, εγκαίνια, παρουσιάσεις. Κομψός σχεδιασμός σε premium χαρτιά.",
 };
 
 export const categoryLabels: Record<string, string> = {
-  gamou: "Προσκλητήρια Γάμου",
-  vaptisis: "Προσκλητήρια Βάπτισης",
-  arravona: "Προσκλητήρια Αρραβώνα",
+  gamou: "Γάμος",
+  vaptisis: "Βάπτιση",
+  paidiko: "Παιδικό Πάρτυ",
+  etairiki: "Εταιρική Πρόσκληση",
 };
 
 export const categoryDescriptions: Record<string, string> = {
   gamou:
-    "Ανακαλύψτε τη συλλογή μας με προσκλητήρια γάμου — κλασικά, μοντέρνα, minimal, boho και floral σχέδια. Κάθε προσκλητήριο εκτυπώνεται σε premium χαρτιά (cotton, laid, smooth) και συνοδεύεται από ασορτί φάκελο.",
+    "Ανακαλύψτε τη συλλογή μας με προσκλητήρια γάμου — κλασικά, μοντέρνα, minimal, boho και floral σχέδια. Κάθε προσκλητήριο εκτυπώνεται σε premium χαρτιά και συνοδεύεται από ασορτί φάκελο.",
   vaptisis:
-    "Χαρούμενα προσκλητήρια βάπτισης για αγόρι και κορίτσι. Παστέλ αποχρώσεις, παιδικά μοτίβα και τρυφερά σχέδια. Εκτύπωση σε ποιοτικό χαρτί με ασορτί φάκελο.",
-  arravona:
-    "Κομψά προσκλητήρια αρραβώνα με refined αισθητική. Χρυσές λεπτομέρειες, foil stamping και μοντέρνα τυπογραφία σε premium χαρτιά.",
+    "Χαρούμενα προσκλητήρια βάπτισης για αγόρι και κορίτσι. Παστέλ αποχρώσεις, παιδικά μοτίβα και τρυφερά σχέδια σε ποιοτικό χαρτί.",
+  paidiko:
+    "Πολύχρωμες και διασκεδαστικές προσκλήσεις για παιδικά πάρτυ, γενέθλια και γιορτές. Σχέδια που θα λατρέψουν τα παιδιά.",
+  etairiki:
+    "Επαγγελματικές προσκλήσεις για εταιρικά events, εγκαίνια, παρουσιάσεις και networking. Κομψός σχεδιασμός σε premium χαρτιά.",
 };

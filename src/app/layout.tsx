@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 // Font @font-face rules served dynamically from /api/fonts/css (DB-backed)
 import { Header } from "@/components/layout/Header";
@@ -8,7 +8,7 @@ import { CartProvider } from "@/components/CartProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin", "greek"],
   display: "swap",
 });
@@ -138,7 +138,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="el" className={inter.className}>
+    <html lang="el" className={manrope.className}>
       <head>
         {/* Google Fonts preconnect removed — Inter is self-hosted by Next.js */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

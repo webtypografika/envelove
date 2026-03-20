@@ -1,6 +1,6 @@
 // ─── Invitation Types ─────────────────────────────────────
 
-export type InvitationCategory = "gamou" | "vaptisis" | "arravona";
+export type InvitationCategory = "gamou" | "vaptisis" | "paidiko" | "etairiki";
 
 export type PaperType = "smooth" | "cotton" | "laid" | "kraft";
 
