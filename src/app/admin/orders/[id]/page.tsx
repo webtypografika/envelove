@@ -2,9 +2,6 @@
 
 import { useState, useEffect, use } from "react";
 import Link from "next/link";
-import { stampModels, categorySlug } from "@/data/stamps";
-import { saveToFolder } from "@/lib/fs-download";
-import { inkHexToName, bodyColorNames, inkHexToShortName } from "@/lib/color-names";
 
 interface OrderDetail {
   id: string;
@@ -39,16 +36,10 @@ interface OrderDetail {
   };
   items: {
     id: string;
-    stampModelId: string;
+    productId: string;
     quantity: number;
-    designSvg: string | null;
-    printSvg: string | null;
-    canvasJson: string | null;
-    inkColor: string | null;
-    bodyColor: string | null;
-    metalColor: string | null;
-    withWood: boolean;
-    designService: boolean;
+    paperType: string | null;
+    customText: string | null;
     unitPrice: number;
     totalPrice: number;
   }[];
@@ -94,10 +85,6 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
     setOrder(data);
   };
 
-  const downloadSvg = (svg: string, filename: string) => {
-    saveToFolder(svg, filename, "image/svg+xml");
-  };
-
   if (loading || !order) {
     return <div className="mx-auto max-w-4xl px-4 py-16 text-center text-gray-400">Φόρτωση...</div>;
   }
@@ -140,111 +127,48 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
             <h2 className="font-semibold text-gray-700 mb-4">Προϊόντα</h2>
             <div className="space-y-4">
               {order.items.map((item) => {
-                const model = stampModels.find((m) => m.id === item.stampModelId);
-                const isSign = model?.category === "signs";
                 return (
                   <div key={item.id} className="flex gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
-                    {/* SVG preview */}
-                    <div className="w-24 h-16 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden shrink-0">
-                      {item.designSvg ? (
-                        <div
-                          className="w-full h-full p-1"
-                          dangerouslySetInnerHTML={{ __html: item.designSvg }}
-                        />
-                      ) : (
-                        <span className="text-xs text-gray-400">-</span>
-                      )}
-                    </div>
                     <div className="flex-1">
                       <div className="font-medium text-gray-700">
-                        {model?.name ?? item.stampModelId}
-                        {item.designService && (
-                          <span className="ml-2 inline-block text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-medium">Σχεδιασμός</span>
-                        )}
+                        {item.productId}
                       </div>
-                      <div className="text-xs text-gray-400 mt-0.5">
-                        {model && `${model.widthMm}×${model.heightMm}mm`}
-                        {isSign && item.metalColor && ` · ${item.metalColor === "gold" ? "Χρυσό" : "Ασημί"}`}
-                        {isSign && item.withWood && " · Ξύλινη βάση"}
-                        {!isSign && item.bodyColor && ` · Συσκευή: ${bodyColorNames[item.bodyColor] ?? item.bodyColor}`}
-                        {!isSign && item.inkColor && ` · Μελάνι: ${inkHexToName[item.inkColor] ?? item.inkColor}`}
+                      {item.paperType && (
+                        <div className="text-xs text-gray-400 mt-0.5">
+                          Χαρτί: {item.paperType}
+                        </div>
+                      )}
+                      {item.customText && (
+                        <div className="text-xs text-gray-400 mt-0.5 truncate">
+                          {item.customText}
+                        </div>
+                      )}
+                      <div className="flex gap-3 mt-1">
+                        <button
+                          onClick={() => setChangingProduct(changingProduct === item.id ? null : item.id)}
+                          className="text-xs text-gray-500 hover:text-gray-700 font-medium"
+                        >
+                          Αλλαγή προϊόντος
+                        </button>
                       </div>
-                      {(() => {
-                        const idx = order.items.indexOf(item) + 1;
-                        const inkName = item.inkColor ? (inkHexToShortName[item.inkColor] || item.inkColor) : null;
-                        const parts = [
-                          order.orderNumber,
-                          String(idx).padStart(3, "0"),
-                          item.stampModelId,
-                          item.bodyColor || null,
-                          inkName || item.metalColor || null,
-                        ].filter(Boolean);
-                        const baseName = parts.join("_");
-                        const editorUrl = model ? `/sfragides/${categorySlug[model.category]}/${model.slug}?adminEditItem=${item.id}` : null;
-                        return (
-                          <div className="flex gap-3 mt-1">
-                            {item.designSvg && (
-                              <button
-                                onClick={() => downloadSvg(item.designSvg!, `${baseName}.svg`)}
-                                className="text-xs text-blue-600 hover:text-blue-700"
-                              >
-                                SVG (fonts)
-                              </button>
-                            )}
-                            {item.printSvg && (
-                              <button
-                                onClick={() => downloadSvg(item.printSvg!, `${baseName}_outlined.svg`)}
-                                className="text-xs text-green-600 hover:text-green-700"
-                              >
-                                SVG (outlined)
-                              </button>
-                            )}
-                            {editorUrl && (
-                              <a
-                                href={editorUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`text-xs font-medium ${item.canvasJson ? "text-orange-600 hover:text-orange-700" : "text-purple-600 hover:text-purple-700"}`}
-                              >
-                                {item.canvasJson ? "Επεξεργασία" : "Σχεδιασμός"}
-                              </a>
-                            )}
-                            <button
-                              onClick={() => setChangingProduct(changingProduct === item.id ? null : item.id)}
-                              className="text-xs text-gray-500 hover:text-gray-700 font-medium"
-                            >
-                              Αλλαγή προϊόντος
-                            </button>
-                          </div>
-                        );
-                      })()}
-                      {/* Product change dropdown */}
+                      {/* Product change input */}
                       {changingProduct === item.id && (
                         <div className="mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200 space-y-2">
-                          <label className="text-xs text-gray-500 font-medium block">Νέο προϊόν:</label>
-                          <select
-                            defaultValue={item.stampModelId}
-                            onChange={async (e) => {
-                              const newModelId = e.target.value;
-                              const newModel = stampModels.find((m) => m.id === newModelId);
-                              if (!newModel || newModelId === item.stampModelId) return;
-                              if (!confirm(`Αλλαγή σε ${newModel.name} (€${newModel.price});\nΤο κείμενο θα διατηρηθεί, η τιμή θα αλλάξει.`)) {
-                                e.target.value = item.stampModelId;
-                                return;
-                              }
+                          <label className="text-xs text-gray-500 font-medium block">Νέο product ID:</label>
+                          <input
+                            type="text"
+                            defaultValue={item.productId}
+                            onKeyDown={async (e) => {
+                              if (e.key !== "Enter") return;
+                              const newProductId = (e.target as HTMLInputElement).value;
+                              if (!newProductId || newProductId === item.productId) return;
                               setChangeLoading(true);
                               try {
-                                const newTotal = newModel.price * item.quantity;
                                 await fetch(`/api/admin/orders/items/${item.id}`, {
                                   method: "PATCH",
                                   headers: { "Content-Type": "application/json" },
-                                  body: JSON.stringify({
-                                    stampModelId: newModelId,
-                                    unitPrice: newModel.price,
-                                    totalPrice: newTotal,
-                                  }),
+                                  body: JSON.stringify({ productId: newProductId }),
                                 });
-                                // Refresh order data
                                 const r2 = await fetch(`/api/admin/orders/${id}`);
                                 setOrder(await r2.json());
                                 setChangingProduct(null);
@@ -256,14 +180,8 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                             }}
                             disabled={changeLoading}
                             className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm disabled:opacity-50"
-                          >
-                            {stampModels.map((m) => (
-                              <option key={m.id} value={m.id}>
-                                {m.name} — {m.widthMm}×{m.heightMm}mm — €{m.price}
-                              </option>
-                            ))}
-                          </select>
-                          <p className="text-xs text-gray-400">Το κείμενο/σχέδιο διατηρείται. Αλλάζουν τιμή και μοντέλο. Τα σύνολα ανανεώνονται αυτόματα.</p>
+                            placeholder="Πατήστε Enter για αποθήκευση"
+                          />
                         </div>
                       )}
                     </div>

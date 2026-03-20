@@ -15,9 +15,9 @@ const integrations: IntegrationGroup[] = [
     fields: [
       { key: "SMTP_HOST", label: "Host", placeholder: "smtp.gmail.com" },
       { key: "SMTP_PORT", label: "Port", placeholder: "587" },
-      { key: "SMTP_USER", label: "Username", placeholder: "email@stamp.gr" },
+      { key: "SMTP_USER", label: "Username", placeholder: "email@envelove.gr" },
       { key: "SMTP_PASS", label: "Password", type: "password" },
-      { key: "CONTACT_EMAIL", label: "Email παραγγελιών", placeholder: "orders@stamp.gr" },
+      { key: "CONTACT_EMAIL", label: "Email παραγγελιών", placeholder: "info@envelove.gr" },
     ],
   },
   {

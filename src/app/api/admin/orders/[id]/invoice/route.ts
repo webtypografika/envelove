@@ -28,7 +28,7 @@ export async function POST(_req: NextRequest, { params }: { params: Params }) {
     );
   }
 
-  console.log("Order items for invoice:", JSON.stringify(order.items.map((i) => ({ stampModelId: i.stampModelId, qty: i.quantity, unitPrice: i.unitPrice }))));
+  console.log("Order items for invoice:", JSON.stringify(order.items.map((i) => ({ productId: i.productId, qty: i.quantity, unitPrice: i.unitPrice }))));
   console.log("Shipping cost:", order.shippingCost);
 
   if (!order.customer) {
@@ -48,7 +48,7 @@ export async function POST(_req: NextRequest, { params }: { params: Params }) {
       customerZip: order.shippingZip || undefined,
       customerCompany: order.customer.company || undefined,
       items: order.items.map((item) => ({
-        description: item.stampModelId,
+        description: item.productId,
         quantity: item.quantity,
         unitPrice: item.unitPrice,
       })),

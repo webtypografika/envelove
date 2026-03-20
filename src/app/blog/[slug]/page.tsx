@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const post = getBlogPost(slug);
   if (!post) return {};
 
-  const url = `https://www.stamp.gr/blog/${slug}`;
+  const url = `https://www.envelove.gr/blog/${slug}`;
   return {
     title: post.title,
     description: post.description,
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: "el_GR",
       images: [
         {
-          url: "https://www.stamp.gr/images/logo.png",
+          url: "https://www.envelove.gr/images/logo.png",
           width: 800,
           height: 600,
           alt: post.title,
@@ -145,16 +145,16 @@ export default async function BlogPostPage({ params }: PageProps) {
       {/* CTA */}
       <div className="mt-12 bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-8 text-center border border-blue-200">
         <h3 className="text-xl font-bold text-gray-800 mb-2">
-          Χρειάζεστε σφραγίδα;
+          Χρειάζεστε προσκλητήριο;
         </h3>
         <p className="text-gray-600 mb-5">
           Σχεδιάστε online και παραγγείλετε — αποστολή εντός 24 ωρών πανελλαδικά.
         </p>
         <Link
-          href="/sfragides"
+          href="/prosklitria"
           className="inline-block bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition shadow-sm"
         >
-          Δείτε τις σφραγίδες μας
+          Δείτε τα προσκλητήρια μας
         </Link>
       </div>
 
@@ -167,8 +167,8 @@ export default async function BlogPostPage({ params }: PageProps) {
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Αρχική", item: "https://www.stamp.gr" },
-                { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.stamp.gr/blog" },
+                { "@type": "ListItem", position: 1, name: "Αρχική", item: "https://www.envelove.gr" },
+                { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.envelove.gr/blog" },
                 { "@type": "ListItem", position: 3, name: post.title },
               ],
             },
@@ -179,13 +179,13 @@ export default async function BlogPostPage({ params }: PageProps) {
               description: post.description,
               datePublished: post.date,
               dateModified: post.modified || post.date,
-              author: { "@type": "Person", name: post.author || "Stamp.gr" },
+              author: { "@type": "Person", name: post.author || "Envelove.gr" },
               publisher: {
                 "@type": "Organization",
-                name: "Stamp.gr",
-                url: "https://www.stamp.gr",
+                name: "Envelove.gr",
+                url: "https://www.envelove.gr",
               },
-              mainEntityOfPage: `https://www.stamp.gr/blog/${slug}`,
+              mainEntityOfPage: `https://www.envelove.gr/blog/${slug}`,
             },
             ...(post.faq ? [{
               "@context": "https://schema.org",

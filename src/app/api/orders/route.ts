@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
   const codFee = (!isPickup && paymentMethod === "cod") ? settings.codSurcharge : 0;
   const totalAmount = subtotal + shippingCost + codFee;
 
-  // Generate order number: stamp-NNNNN (sequential, starting from 11105)
+  // Generate order number: env-NNNNN (sequential)
   const orderNumber = await orderDb.nextOrderNumber();
 
   // Determine initial status: online gateway payments start as "awaiting_payment"
@@ -92,16 +92,10 @@ export async function POST(req: NextRequest) {
     billingAddress: needsInvoice ? (billingAddress || shippingAddress) : undefined,
     notes,
     items: cart.items.map((item) => ({
-      stampModelId: item.stampModelId,
+      productId: item.productId,
       quantity: item.quantity,
-      designSvg: item.designSvg,
-      printSvg: (item as Record<string, unknown>).printSvg as string | null ?? null,
-      canvasJson: (item as Record<string, unknown>).canvasJson as string | null ?? null,
-      inkColor: item.inkColor,
-      bodyColor: item.bodyColor,
-      metalColor: item.metalColor,
-      withWood: !!item.withWood,
-      designService: !!item.designService,
+      paperType: item.paperType ?? null,
+      customText: item.customText ?? null,
       unitPrice: item.unitPrice,
       totalPrice: item.unitPrice * item.quantity,
     })),
@@ -136,10 +130,9 @@ export async function POST(req: NextRequest) {
         shippingZip: isPickup ? "11525" : shippingZip,
         ...bankDetails,
         items: order.items.map((item) => ({
-          stampModelId: item.stampModelId,
+          productId: item.productId,
           quantity: item.quantity,
           unitPrice: item.unitPrice,
-          printSvg: item.printSvg,
         })),
       });
     })().catch((err) => console.error("Failed to send order email:", err));

@@ -33,6 +33,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Cohere-ai", disallow: "/" },
       { userAgent: "Diffbot", disallow: "/" },
     ],
-    sitemap: "https://www.stamp.gr/sitemap.xml",
+    sitemap: "https://www.envelove.gr/sitemap.xml",
   };
 }

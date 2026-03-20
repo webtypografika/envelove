@@ -7,23 +7,20 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company */}
           <div>
-            <h3 className="text-white text-lg font-bold mb-4">stamp.gr</h3>
+            <h3 className="text-white text-lg font-bold mb-4">envelove.gr</h3>
             <p className="text-sm leading-relaxed">
-              Σχεδιάστε και παραγγείλετε τη σφραγίδα σας online.
-              Αποστολή εντός 24 ωρών πανελλαδικά.
+              Βρείτε και παραγγείλετε μοναδικά προσκλητήρια γάμου, βάπτισης και αρραβώνα.
+              Αποστολή πανελλαδικά.
             </p>
           </div>
 
           {/* Products */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Σφραγίδες</h4>
+            <h4 className="text-white font-semibold mb-4">Προσκλητήρια</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/sfragides/aftomates" className="hover:text-white">Αυτόματες</Link></li>
-              <li><Link href="/sfragides/stroggyles" className="hover:text-white">Στρογγυλές</Link></li>
-              <li><Link href="/sfragides/tsepis" className="hover:text-white">Τσέπης</Link></li>
-              <li><Link href="/sfragides/tetragones" className="hover:text-white">Τετράγωνες</Link></li>
-              <li><Link href="/sfragides/stylo" className="hover:text-white">Στυλό</Link></li>
-              <li><Link href="/sfragides/epigrafes" className="hover:text-white">Επιγραφές</Link></li>
+              <li><Link href="/prosklitria/gamou" className="hover:text-white">Γάμου</Link></li>
+              <li><Link href="/prosklitria/vaptisis" className="hover:text-white">Βάπτισης</Link></li>
+              <li><Link href="/prosklitria/arravona" className="hover:text-white">Αρραβώνα</Link></li>
             </ul>
           </div>
 
@@ -53,8 +50,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:orders@stamp.gr" className="hover:text-white">
-                  orders@stamp.gr
+                <a href="mailto:info@envelove.gr" className="hover:text-white">
+                  info@envelove.gr
                 </a>
               </li>
               <li className="pt-2">
@@ -70,7 +67,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center text-sm">
-          <p>&copy; {new Date().getFullYear()} stamp.gr - Όλα τα δικαιώματα κατοχυρωμένα</p>
+          <p>&copy; {new Date().getFullYear()} envelove.gr - Όλα τα δικαιώματα κατοχυρωμένα</p>
           <p className="mt-2 sm:mt-0">
             Design by{" "}
             <a

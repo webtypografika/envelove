@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/components/CartProvider";
-import { stampModels } from "@/data/stamps";
-import { inkHexToName, bodyColorNames } from "@/lib/color-names";
 
 export default function CartPage() {
   const router = useRouter();
@@ -29,10 +27,10 @@ export default function CartPage() {
         <h1 className="text-2xl font-bold text-gray-700 mb-2">Το καλάθι σας είναι άδειο</h1>
         <p className="text-gray-500 mb-6">Προσθέστε προϊόντα για να ξεκινήσετε.</p>
         <Link
-          href="/sfragides"
+          href="/prosklitria"
           className="inline-block bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700 transition"
         >
-          Δείτε τις Σφραγίδες
+          Δείτε τα Προσκλητήρια
         </Link>
       </div>
     );
@@ -55,40 +53,23 @@ export default function CartPage() {
       {/* Items */}
       <div className="space-y-4 mb-8">
         {items.map((item) => {
-          const model = stampModels.find((m) => m.id === item.stampModelId);
-          const isSign = model?.category === "signs";
-
           return (
             <div key={item.id} className="flex gap-4 p-4 bg-white rounded-xl border border-gray-200">
-              {/* Design preview */}
-              <div className="w-28 h-20 shrink-0 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
-                {item.designSvg ? (
-                  <div
-                    className="w-full h-full flex items-center justify-center p-2"
-                    dangerouslySetInnerHTML={{ __html: item.designSvg }}
-                  />
-                ) : (
-                  <span className="text-xs text-gray-400">Χωρίς σχέδιο</span>
-                )}
-              </div>
-
               {/* Details */}
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-gray-800">
-                  {model?.name ?? item.stampModelId}
+                  {item.productId}
                 </h3>
-                <div className="text-sm text-gray-500 mt-0.5">
-                  {model && `${model.widthMm}×${model.heightMm}mm`}
-                  {isSign && item.metalColor && ` · ${item.metalColor === "gold" ? "Χρυσό" : "Ασημί"}`}
-                  {isSign && item.withWood && " · Ξύλινη βάση"}
-                  {!isSign && item.bodyColor && ` · Συσκευή: ${bodyColorNames[item.bodyColor] ?? item.bodyColor}`}
-                  {!isSign && item.inkColor && (
-                    <span className="inline-flex items-center gap-1 ml-1">
-                      · Μελάνι: {inkHexToName[item.inkColor] ?? item.inkColor}
-                      <span className="w-3 h-3 rounded-full inline-block" style={{ backgroundColor: item.inkColor }} />
-                    </span>
-                  )}
-                </div>
+                {item.paperType && (
+                  <div className="text-sm text-gray-500 mt-0.5">
+                    Χαρτί: {item.paperType}
+                  </div>
+                )}
+                {item.customText && (
+                  <div className="text-sm text-gray-500 mt-0.5 truncate">
+                    {item.customText}
+                  </div>
+                )}
               </div>
 
               {/* Quantity */}
@@ -160,7 +141,7 @@ export default function CartPage() {
         </button>
 
         <Link
-          href="/sfragides"
+          href="/prosklitria"
           className="block text-center mt-3 text-sm text-gray-500 hover:text-blue-600"
         >
           Συνέχεια αγορών

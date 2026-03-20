@@ -23,9 +23,9 @@ export async function POST(request: NextRequest) {
     });
 
     await transporter.sendMail({
-      from: `"Stamp.gr Φόρμα Επικοινωνίας" <${process.env.SMTP_USER}>`,
+      from: `"Envelove.gr Φόρμα Επικοινωνίας" <${process.env.SMTP_USER}>`,
       replyTo: email,
-      to: process.env.CONTACT_EMAIL || "orders@stamp.gr",
+      to: process.env.CONTACT_EMAIL || "info@envelove.gr",
       subject: `Νέο μήνυμα από ${name}`,
       html: `
         <h2>Νέο μήνυμα από τη φόρμα επικοινωνίας</h2>

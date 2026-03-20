@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
   }
 
   const resend = new Resend(apiKey);
-  const fromEmail = process.env.RESEND_FROM || "Stamp.gr <noreply@stamp.gr>";
+  const fromEmail = process.env.RESEND_FROM || "Envelove.gr <noreply@envelove.gr>";
 
   // Test mode: send only to test email
   if (testEmail) {

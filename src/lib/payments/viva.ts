@@ -8,7 +8,7 @@
  *   VIVA_API_KEY       - API key
  *   VIVA_SOURCE_CODE   - Payment source code
  *   VIVA_ENV           - "demo" or "production"
- *   NEXT_PUBLIC_URL    - Site URL (e.g. https://www.stamp.gr)
+ *   NEXT_PUBLIC_URL    - Site URL (e.g. https://www.envelove.gr)
  */
 
 const isDemo = process.env.VIVA_ENV !== "production";

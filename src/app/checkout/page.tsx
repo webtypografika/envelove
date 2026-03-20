@@ -4,7 +4,6 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/components/CartProvider";
-import { stampModels } from "@/data/stamps";
 
 const PAYMENT_METHODS = [
   { id: "vivawallet", label: "Κάρτα (Viva Wallet)", icon: "💳" },
@@ -120,8 +119,8 @@ function CheckoutContent() {
       <div className="mx-auto max-w-4xl px-4 py-16 text-center">
         <h1 className="text-2xl font-bold text-gray-700 mb-2">Δεν υπάρχουν προϊόντα</h1>
         <p className="text-gray-500 mb-6">Προσθέστε προϊόντα στο καλάθι πρώτα.</p>
-        <Link href="/sfragides" className="inline-block bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700 transition">
-          Δείτε τις Σφραγίδες
+        <Link href="/prosklitria" className="inline-block bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700 transition">
+          Δείτε τα Προσκλητήρια
         </Link>
       </div>
     );
@@ -136,7 +135,7 @@ function CheckoutContent() {
             <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 max-w-md mx-auto text-sm text-red-600">
               {error}
             </div>
-            <p className="text-gray-500 mb-6">Επικοινωνήστε μαζί μας στο 210 67 28 760 ή orders@stamp.gr</p>
+            <p className="text-gray-500 mb-6">Επικοινωνήστε μαζί μας στο 210 67 28 760 ή info@envelove.gr</p>
             <Link href="/" className="inline-block bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700 transition">
               Αρχική Σελίδα
             </Link>
@@ -494,17 +493,12 @@ function CheckoutContent() {
             <h2 className="text-lg font-semibold text-gray-700 mb-4">Η Παραγγελία σας</h2>
 
             <div className="space-y-3 mb-4">
-              {items.map((item) => {
-                const model = stampModels.find((m) => m.id === item.stampModelId);
-                return (
+              {items.map((item) => (
                   <div key={item.id} className="flex justify-between text-sm">
                     <div className="min-w-0">
                       <div className="text-gray-700 font-medium truncate">
-                        {model?.name ?? item.stampModelId}
+                        {item.productId}
                       </div>
-                      {item.designService && (
-                        <div className="text-blue-500 text-xs">(+ σχεδιασμός)</div>
-                      )}
                       <div className="text-gray-400 text-xs">
                         x{item.quantity}
                       </div>
@@ -513,8 +507,7 @@ function CheckoutContent() {
                       €{(item.unitPrice * item.quantity).toFixed(2)}
                     </span>
                   </div>
-                );
-              })}
+              ))}
             </div>
 
             <div className="border-t border-gray-200 pt-3 space-y-2">

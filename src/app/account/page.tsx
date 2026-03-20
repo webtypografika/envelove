@@ -3,9 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { stampModels } from "@/data/stamps";
 import { useCart } from "@/components/CartProvider";
-import { inkHexToName, bodyColorNames } from "@/lib/color-names";
 
 interface CustomerData {
   id: string;
@@ -22,17 +20,12 @@ interface CustomerData {
 
 interface OrderItem {
   id: string;
-  stampModelId: string;
+  productId: string;
   quantity: number;
   unitPrice: number;
   totalPrice: number;
-  designSvg: string | null;
-  printSvg: string | null;
-  canvasJson: string | null;
-  inkColor: string | null;
-  bodyColor: string | null;
-  metalColor: string | null;
-  withWood: boolean;
+  paperType: string | null;
+  customText: string | null;
 }
 
 interface Order {
@@ -159,14 +152,10 @@ function AccountContent() {
     setReordering(item.id);
     try {
       await addItem({
-        stampModelId: item.stampModelId,
-        designSvg: item.designSvg ?? undefined,
-        printSvg: item.printSvg ?? undefined,
-        canvasJson: item.canvasJson ?? undefined,
-        inkColor: item.inkColor ?? undefined,
-        bodyColor: item.bodyColor ?? undefined,
-        metalColor: item.metalColor ?? undefined,
-        withWood: item.withWood,
+        productId: item.productId,
+        quantity: item.quantity,
+        paperType: item.paperType ?? undefined,
+        customText: item.customText ?? undefined,
         unitPrice: item.unitPrice,
       });
       router.push("/cart");
@@ -180,14 +169,10 @@ function AccountContent() {
     try {
       for (const item of order.items) {
         await addItem({
-          stampModelId: item.stampModelId,
-          designSvg: item.designSvg ?? undefined,
-          printSvg: item.printSvg ?? undefined,
-          canvasJson: item.canvasJson ?? undefined,
-          inkColor: item.inkColor ?? undefined,
-          bodyColor: item.bodyColor ?? undefined,
-          metalColor: item.metalColor ?? undefined,
-          withWood: item.withWood,
+          productId: item.productId,
+          quantity: item.quantity,
+          paperType: item.paperType ?? undefined,
+          customText: item.customText ?? undefined,
           unitPrice: item.unitPrice,
         });
       }
@@ -197,10 +182,9 @@ function AccountContent() {
     }
   }
 
-  function getEditUrl(item: OrderItem) {
-    const model = stampModels.find((m) => m.id === item.stampModelId);
-    if (!model) return null;
-    return `/sfragides/${model.category}/${model.slug}?reorderItem=${item.id}`;
+  function getEditUrl(_item: OrderItem) {
+    // TODO: implement edit URL for invitation products
+    return null;
   }
 
   if (loading) {
@@ -347,7 +331,7 @@ function AccountContent() {
             <div className="text-center py-12 bg-gray-50 rounded-xl">
               <p className="text-gray-500 text-lg">Δεν υπάρχουν παραγγελίες ακόμα.</p>
               <Link
-                href="/sfragides"
+                href="/prosklitria"
                 className="inline-block mt-4 text-blue-600 hover:underline"
               >
                 Κάντε την πρώτη σας παραγγελία
@@ -393,44 +377,26 @@ function AccountContent() {
 
                   <div className="border-t border-gray-100 pt-4 space-y-3">
                     {order.items.map((item) => {
-                      const model = stampModels.find((m) => m.id === item.stampModelId);
-                      const isSign = model?.category === "signs";
-                      const editUrl = getEditUrl(item);
-
                       return (
                         <div
                           key={item.id}
                           className="flex gap-3 items-start"
                         >
-                          {/* SVG Preview */}
-                          <div className="w-28 h-20 shrink-0 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
-                            {item.designSvg ? (
-                              <div
-                                className="w-full h-full flex items-center justify-center p-2 [&>svg]:max-w-full [&>svg]:max-h-full"
-                                dangerouslySetInnerHTML={{ __html: item.designSvg }}
-                              />
-                            ) : (
-                              <span className="text-xs text-gray-400">Χωρίς σχέδιο</span>
-                            )}
-                          </div>
-
                           {/* Details */}
                           <div className="flex-1 min-w-0">
                             <p className="font-semibold text-gray-800 text-sm">
-                              {model?.name ?? item.stampModelId}
+                              {item.productId}
                             </p>
-                            <div className="text-xs text-gray-500 mt-0.5">
-                              {model && `${model.widthMm}×${model.heightMm}mm`}
-                              {isSign && item.metalColor && ` · ${item.metalColor === "gold" ? "Χρυσό" : "Ασημί"}`}
-                              {isSign && item.withWood && " · Ξύλινη βάση"}
-                              {!isSign && item.bodyColor && ` · Συσκευή: ${bodyColorNames[item.bodyColor] ?? item.bodyColor}`}
-                              {!isSign && item.inkColor && (
-                                <span className="inline-flex items-center gap-1 ml-1">
-                                  · Μελάνι: {inkHexToName[item.inkColor] ?? item.inkColor}
-                                  <span className="w-2.5 h-2.5 rounded-full inline-block" style={{ backgroundColor: item.inkColor }} />
-                                </span>
-                              )}
-                            </div>
+                            {item.paperType && (
+                              <div className="text-xs text-gray-500 mt-0.5">
+                                Χαρτί: {item.paperType}
+                              </div>
+                            )}
+                            {item.customText && (
+                              <div className="text-xs text-gray-500 mt-0.5 truncate">
+                                {item.customText}
+                              </div>
+                            )}
                             <p className="text-xs text-gray-500 mt-0.5">
                               {item.quantity > 1 && `${item.quantity} x `}
                               {item.unitPrice.toFixed(2)}&euro;
@@ -450,17 +416,6 @@ function AccountContent() {
                               >
                                 {reordering === item.id ? "Προσθήκη..." : "Ίδια Παραγγελία"}
                               </button>
-                              {editUrl && item.canvasJson && (
-                                <>
-                                  <span className="text-gray-300">|</span>
-                                  <Link
-                                    href={editUrl}
-                                    className="text-xs text-gray-500 hover:text-blue-600 hover:underline"
-                                  >
-                                    Αλλαγές
-                                  </Link>
-                                </>
-                              )}
                             </div>
                           </div>
 

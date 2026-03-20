@@ -24,7 +24,7 @@ const CATEGORIES = [
   { value: "display", label: "Display / Decorative" },
 ];
 
-const PREVIEW_TEXT = "Σφραγίδα stamp.gr 2025";
+const PREVIEW_TEXT = "Προσκλητήριο envelove.gr 2025";
 
 export default function FontsAdminPage() {
   const [fonts, setFonts] = useState<FontEntry[]>([]);

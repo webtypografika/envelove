@@ -36,10 +36,9 @@ export async function POST(req: NextRequest) {
           shippingCity: order.shippingCity ?? "",
           shippingZip: order.shippingZip ?? "",
           items: order.items.map((item) => ({
-            stampModelId: item.stampModelId,
+            productId: item.productId,
             quantity: item.quantity,
             unitPrice: item.unitPrice,
-            printSvg: item.printSvg,
           })),
         }).catch((err) => console.error("Order confirmation email failed:", err));
       }

@@ -73,13 +73,13 @@ export async function POST(req: NextRequest) {
     }
 
     // Calculate totals
-    const orderItems = items.map((item: { stampModelId: string; quantity: number; unitPrice: number; inkColor?: string; bodyColor?: string }) => ({
-      stampModelId: item.stampModelId,
+    const orderItems = items.map((item: { productId: string; quantity: number; unitPrice: number; paperType?: string; customText?: string }) => ({
+      productId: item.productId,
       quantity: item.quantity,
       unitPrice: item.unitPrice,
       totalPrice: item.unitPrice * item.quantity,
-      inkColor: item.inkColor || null,
-      bodyColor: item.bodyColor || null,
+      paperType: item.paperType || null,
+      customText: item.customText || null,
     }));
 
     const subtotal = orderItems.reduce((sum: number, item: { totalPrice: number }) => sum + item.totalPrice, 0);

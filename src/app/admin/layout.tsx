@@ -11,7 +11,7 @@ export default function AdminLayout({
         <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Link href="/admin/orders" className="font-bold text-gray-700">
-              stamp.gr Admin
+              envelove.gr Admin
             </Link>
             <Link href="/admin/orders" className="text-sm text-gray-600 hover:text-gray-900">
               Παραγγελίες

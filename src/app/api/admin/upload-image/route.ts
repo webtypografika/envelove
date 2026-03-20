@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
 
-// POST /api/admin/upload-image — upload an image to public/images/stamps/body/
+// POST /api/admin/upload-image — upload an image to public/images/invitations/
 export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
@@ -25,15 +25,15 @@ export async function POST(req: NextRequest) {
       .toLowerCase();
     const fileName = `${baseName}-${Date.now()}.${ext}`;
 
-    // Write to public/images/stamps/body/
-    const dir = path.join(process.cwd(), "public/images/stamps/body");
+    // Write to public/images/invitations/
+    const dir = path.join(process.cwd(), "public/images/invitations");
     try { await fs.mkdir(dir, { recursive: true }); } catch { /* may be read-only */ }
 
     const absPath = path.join(dir, fileName);
     const buffer = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(absPath, buffer);
 
-    const publicPath = `/images/stamps/body/${fileName}`;
+    const publicPath = `/images/invitations/${fileName}`;
 
     return NextResponse.json({ ok: true, path: publicPath });
   } catch (err) {

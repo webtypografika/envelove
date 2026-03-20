@@ -18,17 +18,12 @@ export async function GET(_req: NextRequest, { params }: { params: Params }) {
   return NextResponse.json({
     item: {
       id: item.id,
-      stampModelId: item.stampModelId,
-      canvasJson: item.canvasJson,
-      designSvg: item.designSvg,
-      printSvg: item.printSvg,
-      inkColor: item.inkColor,
-      bodyColor: item.bodyColor,
-      metalColor: item.metalColor,
-      withWood: item.withWood,
-      designService: item.designService,
-      unitPrice: item.unitPrice,
+      productId: item.productId,
       quantity: item.quantity,
+      paperType: item.paperType,
+      customText: item.customText,
+      unitPrice: item.unitPrice,
+      totalPrice: item.totalPrice,
     },
   });
 }
@@ -43,23 +38,15 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  // Build update data — design fields always allowed
-  const data: Record<string, unknown> = {
-    designSvg: body.designSvg ?? item.designSvg,
-    printSvg: body.printSvg ?? item.printSvg,
-    canvasJson: body.canvasJson ?? item.canvasJson,
-  };
+  // Build update data
+  const data: Record<string, unknown> = {};
 
-  // Product change fields (admin only)
-  if (body.stampModelId !== undefined) data.stampModelId = body.stampModelId;
+  if (body.productId !== undefined) data.productId = body.productId;
   if (body.quantity !== undefined) data.quantity = body.quantity;
+  if (body.paperType !== undefined) data.paperType = body.paperType;
+  if (body.customText !== undefined) data.customText = body.customText;
   if (body.unitPrice !== undefined) data.unitPrice = body.unitPrice;
   if (body.totalPrice !== undefined) data.totalPrice = body.totalPrice;
-  if (body.inkColor !== undefined) data.inkColor = body.inkColor;
-  if (body.bodyColor !== undefined) data.bodyColor = body.bodyColor;
-  if (body.metalColor !== undefined) data.metalColor = body.metalColor;
-  if (body.withWood !== undefined) data.withWood = body.withWood;
-  if (body.designService !== undefined) data.designService = body.designService;
 
   const updated = await prisma.orderItem.update({
     where: { id },
@@ -67,7 +54,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
   });
 
   // Recalculate order totals if price/quantity/product changed
-  if (body.stampModelId !== undefined || body.quantity !== undefined || body.unitPrice !== undefined || body.totalPrice !== undefined) {
+  if (body.productId !== undefined || body.quantity !== undefined || body.unitPrice !== undefined || body.totalPrice !== undefined) {
     const allItems = await prisma.orderItem.findMany({ where: { orderId: item.orderId } });
     const subtotal = allItems.reduce((sum, i) => sum + i.totalPrice, 0);
     const order = await prisma.order.findUnique({ where: { id: item.orderId } });

@@ -7,18 +7,14 @@ import { useCart } from "@/components/CartProvider";
 
 const navigation = [
   {
-    name: "Σφραγίδες",
-    href: "/sfragides",
+    name: "Προσκλητήρια",
+    href: "/prosklitria",
     children: [
-      { name: "Αυτόματες", href: "/sfragides/aftomates" },
-      { name: "Στρογγυλές", href: "/sfragides/stroggyles" },
-      { name: "Τσέπης", href: "/sfragides/tsepis" },
-      { name: "Τετράγωνες", href: "/sfragides/tetragones" },
-      { name: "Στυλό", href: "/sfragides/stylo" },
+      { name: "Γάμου", href: "/prosklitria/gamou" },
+      { name: "Βάπτισης", href: "/prosklitria/vaptisis" },
+      { name: "Αρραβώνα", href: "/prosklitria/arravona" },
     ],
   },
-  { name: "Επιγραφές", href: "/sfragides/epigrafes" },
-  { name: "QR Generator", href: "/qr-generator" },
   { name: "Blog", href: "/blog" },
   { name: "Επικοινωνία", href: "/epikoinonia" },
 ];
@@ -54,7 +50,7 @@ export function Header() {
       {/* Top bar */}
       <div className="bg-gray-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-2.5 flex justify-between items-center">
-          <span className="text-sm sm:text-base font-medium tracking-wide">Αποστολή εντός 24 ωρών - Πανελλαδικά</span>
+          <span className="text-sm sm:text-base font-medium tracking-wide">Αποστολή πανελλαδικά</span>
           <div className="hidden sm:flex gap-5 items-center text-sm sm:text-base">
             <a href="tel:2106728760" className="hover:text-gray-300 flex items-center gap-1.5">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -62,12 +58,12 @@ export function Header() {
               </svg>
               210 67 28 760
             </a>
-            <a href="mailto:orders@stamp.gr" className="hover:text-gray-300 flex items-center gap-1.5">
+            <a href="mailto:info@envelove.gr" className="hover:text-gray-300 flex items-center gap-1.5">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" strokeWidth="1.5"/>
                 <path d="M2 6L10 12L18 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              orders@stamp.gr
+              info@envelove.gr
             </a>
           </div>
         </div>
@@ -80,7 +76,7 @@ export function Header() {
           <Link href="/" className="flex items-center">
             <Image
               src="/images/logo.png"
-              alt="Stamp.gr - Σφραγίδες Online"
+              alt="Envelove.gr - Προσκλητήρια Online"
               width={200}
               height={56}
               className="h-14 w-auto"
@@ -100,7 +96,7 @@ export function Header() {
                 >
                   <Link
                     href={item.href}
-                    className="flex items-center gap-1 px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-700 font-semibold text-[15px] transition-colors"
+                    className="flex items-center gap-1 px-4 py-2 rounded-lg text-gray-700 hover:bg-rose-50 hover:text-rose-700 font-semibold text-[15px] transition-colors"
                   >
                     {item.name}
                     <svg className="w-3.5 h-3.5 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -114,7 +110,7 @@ export function Header() {
                           <Link
                             key={child.name}
                             href={child.href}
-                            className="block px-5 py-2.5 text-gray-600 hover:bg-blue-50 hover:text-blue-700 font-medium text-[15px] transition-colors"
+                            className="block px-5 py-2.5 text-gray-600 hover:bg-rose-50 hover:text-rose-700 font-medium text-[15px] transition-colors"
                           >
                             {child.name}
                           </Link>
@@ -127,7 +123,7 @@ export function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-700 font-semibold text-[15px] transition-colors"
+                  className="px-4 py-2 rounded-lg text-gray-700 hover:bg-rose-50 hover:text-rose-700 font-semibold text-[15px] transition-colors"
                 >
                   {item.name}
                 </Link>
@@ -140,7 +136,7 @@ export function Header() {
             <div className="relative">
               <button
                 onClick={(e) => { e.stopPropagation(); setUserMenuOpen(!userMenuOpen); }}
-                className="text-gray-600 hover:text-blue-600 flex items-center gap-1.5"
+                className="text-gray-600 hover:text-rose-600 flex items-center gap-1.5"
                 aria-label={isLoggedIn ? "Ο λογαριασμός μου" : "Σύνδεση / Εγγραφή"}
               >
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -229,14 +225,14 @@ export function Header() {
             </div>
             <Link
               href="/cart"
-              className="text-gray-600 hover:text-blue-600 relative"
+              className="text-gray-600 hover:text-rose-600 relative"
               aria-label="Καλάθι"
             >
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-.75 0 .75.75 0 0 1 .75 0Z" />
               </svg>
               {count > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[10px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[10px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center">
                   {count}
                 </span>
               )}

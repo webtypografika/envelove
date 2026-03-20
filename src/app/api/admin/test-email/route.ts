@@ -31,10 +31,10 @@ export async function GET() {
 
     // Send test email
     await transporter.sendMail({
-      from: `"Stamp.gr" <${user}>`,
+      from: `"Envelove.gr" <${user}>`,
       to: user,
-      subject: "Test email - Stamp.gr",
-      html: "<p>Αυτό είναι δοκιμαστικό email από το stamp.gr</p>",
+      subject: "Test email - Envelove.gr",
+      html: "<p>Αυτό είναι δοκιμαστικό email από το envelove.gr</p>",
     });
 
     return NextResponse.json({ success: true, message: "Test email sent to " + user });

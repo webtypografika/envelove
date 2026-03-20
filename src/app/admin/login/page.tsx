@@ -32,7 +32,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-sm">
         <h1 className="text-2xl font-bold text-center text-gray-700 mb-8">
-          stamp.gr Admin
+          envelove.gr Admin
         </h1>
         <form onSubmit={handleSubmit} className="bg-white p-8 rounded-xl shadow-sm border border-gray-200">
           <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">

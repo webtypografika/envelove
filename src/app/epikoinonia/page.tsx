@@ -4,18 +4,18 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Επικοινωνία",
   description:
-    "Επικοινωνήστε μαζί μας για σφραγίδες, επιγραφές και οτιδήποτε χρειάζεστε. Αθήνα, Ελληνορώσων.",
+    "Επικοινωνήστε μαζί μας για προσκλητήρια, επιγραφές και οτιδήποτε χρειάζεστε. Αθήνα, Ελληνορώσων.",
   openGraph: {
-    title: "Επικοινωνία | Stamp.gr",
+    title: "Επικοινωνία | Envelove.gr",
     description:
-      "Επικοινωνήστε μαζί μας για σφραγίδες, επιγραφές και οτιδήποτε χρειάζεστε.",
-    url: "https://www.stamp.gr/epikoinonia",
+      "Επικοινωνήστε μαζί μας για προσκλητήρια, επιγραφές και οτιδήποτε χρειάζεστε.",
+    url: "https://www.envelove.gr/epikoinonia",
     images: [
       {
-        url: "https://www.stamp.gr/images/logo.png",
+        url: "https://www.envelove.gr/images/logo.png",
         width: 800,
         height: 600,
-        alt: "Stamp.gr — Επικοινωνία",
+        alt: "Envelove.gr — Επικοινωνία",
       },
     ],
   },
@@ -26,7 +26,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-7xl px-4 py-12">
       <h1 className="text-3xl md:text-4xl font-bold mb-4 text-gray-700">Επικοινωνία</h1>
       <p className="text-gray-500 text-lg mb-10 max-w-2xl">
-        Είμαστε στη διάθεσή σας για οποιαδήποτε απορία σχετικά με σφραγίδες,
+        Είμαστε στη διάθεσή σας για οποιαδήποτε απορία σχετικά με προσκλητήρια,
         επιγραφές ή παραγγελίες.
       </p>
 
@@ -54,10 +54,10 @@ export default function ContactPage() {
             <div>
               <h2 className="font-semibold text-lg mb-2 text-gray-700">Email</h2>
               <a
-                href="mailto:orders@stamp.gr"
+                href="mailto:info@envelove.gr"
                 className="text-blue-600 hover:underline"
               >
-                orders@stamp.gr
+                info@envelove.gr
               </a>
             </div>
 
@@ -118,7 +118,7 @@ export default function ContactPage() {
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Stamp.gr - Χάρτης"
+          title="Envelove.gr - Χάρτης"
         />
       </div>
     </div>

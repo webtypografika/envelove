@@ -1,71 +1,36 @@
-export type StampShape = "rectangle" | "round" | "square";
+// ─── Invitation Types ─────────────────────────────────────
 
-export type StampCategory =
-  | "classic"
-  | "round"
-  | "pocket"
-  | "square"
-  | "pen"
-  | "signs";
+export type InvitationCategory = "gamou" | "vaptisis" | "arravona";
 
-export type InkColor = "blue" | "black" | "red" | "green";
+export type PaperType = "smooth" | "cotton" | "laid" | "kraft";
 
-export type BodyColor = "black" | "grey" | "white" | "blue" | "red" | "green" | "pink";
+export type InvitationSize = "A5" | "A6" | "square" | "DL";
 
-export interface CustomColor {
-  hex: string;
-  name: string; // π.χ. "Μαύρο", "Λευκό", "Χρυσό"
-}
+export type OrderStatus = "pending" | "processing" | "completed" | "cancelled";
 
-export interface CustomBodyColor {
-  image: string; // thumbnail π.χ. "/images/stamps/body/PR_4912_black-150x150.jpg"
-  name: string;  // π.χ. "Μαύρο"
-  mainImage?: string; // 900px hero image π.χ. "/images/stamps/pocket-9512/black.jpg"
-}
-
-export type OrderStatus =
-  | "pending"
-  | "processing"
-  | "completed"
-  | "cancelled";
-
-export type PaymentMethod =
-  | "vivawallet"
-  | "paypal"
-  | "cod"
-  | "bank_transfer";
+export type PaymentMethod = "vivawallet" | "paypal" | "cod" | "bank_transfer";
 
 export type ShippingMethod = "courier" | "pickup";
 
-export interface StampModel {
+export interface InvitationModel {
   id: string;
   slug: string;
   name: string;
   description: string;
-  widthMm: number;
-  heightMm: number;
-  maxLines: number;
-  shape: StampShape;
-  category: StampCategory;
-  price: number;
+  category: InvitationCategory;
+  price: number; // τιμή ανά τεμάχιο (βασική)
+  minQuantity: number;
   image: string;
-  inkColors: InkColor[];
-  bodyColors: BodyColor[];
-  // Signs-only pricing add-ons
-  woodBasePrice?: number;
-  goldSurcharge?: number;
-  designServicePrice?: number;
-  availableColors?: CustomColor[];
-  customBodyColors?: CustomBodyColor[];
+  images?: string[]; // gallery
+  size: InvitationSize;
+  paperTypes: PaperType[];
+  includesEnvelope: boolean;
+  colors?: string[]; // available color variations
 }
 
 export interface Order {
   id: string;
   customerId: string;
-  stampModelId: string;
-  designSvg: string;
-  printSvg: string;
-  inkColor: InkColor;
   status: OrderStatus;
   paymentMethod: PaymentMethod;
   paymentStatus: "pending" | "paid" | "failed";
@@ -88,3 +53,9 @@ export interface Customer {
   city?: string;
   postalCode?: string;
 }
+
+// ─── Backward compatibility aliases ──────────────────────
+// These map old stamp types to invitation types so we can
+// migrate incrementally without breaking every import.
+export type StampCategory = InvitationCategory;
+export type StampModel = InvitationModel;

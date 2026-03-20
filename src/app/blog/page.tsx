@@ -3,20 +3,20 @@ import Link from "next/link";
 import { blogPosts } from "@/data/blog-posts";
 
 export const metadata: Metadata = {
-  title: "Blog — Οδηγοί & Συμβουλές για Σφραγίδες",
+  title: "Blog — Οδηγοί & Συμβουλές για Προσκλητήρια",
   description:
-    "Άρθρα, οδηγοί και συμβουλές για σφραγίδες εταιρειών, επαγγελματιών, ιατρών, δικηγόρων. Υποδείγματα και τιμές.",
+    "Άρθρα, οδηγοί και συμβουλές για προσκλητήρια γάμου, βάπτισης και εκδηλώσεων. Ιδέες και τιμές.",
   openGraph: {
-    title: "Blog — Οδηγοί & Συμβουλές για Σφραγίδες | Stamp.gr",
+    title: "Blog — Οδηγοί & Συμβουλές για Προσκλητήρια | Envelove.gr",
     description:
-      "Άρθρα, οδηγοί και συμβουλές για σφραγίδες εταιρειών, επαγγελματιών, ιατρών, δικηγόρων.",
-    url: "https://www.stamp.gr/blog",
+      "Άρθρα, οδηγοί και συμβουλές για προσκλητήρια γάμου, βάπτισης και εκδηλώσεων.",
+    url: "https://www.envelove.gr/blog",
     images: [
       {
-        url: "https://www.stamp.gr/images/logo.png",
+        url: "https://www.envelove.gr/images/logo.png",
         width: 800,
         height: 600,
-        alt: "Stamp.gr Blog",
+        alt: "Envelove.gr Blog",
       },
     ],
   },
@@ -31,7 +31,7 @@ export default function BlogPage() {
     <div className="max-w-4xl mx-auto px-4 py-10">
       <h1 className="text-3xl font-bold text-gray-700 mb-2">Blog</h1>
       <p className="text-gray-500 mb-8">
-        Οδηγοί, συμβουλές και υποδείγματα για σφραγίδες
+        Οδηγοί, συμβουλές και ιδέες για προσκλητήρια
       </p>
 
       <div className="space-y-6">

@@ -18,10 +18,10 @@ export default function NotFound() {
           Αρχική Σελίδα
         </Link>
         <Link
-          href="/sfragides"
+          href="/prosklitria"
           className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition"
         >
-          Σφραγίδες
+          Προσκλητήρια
         </Link>
       </div>
     </div>

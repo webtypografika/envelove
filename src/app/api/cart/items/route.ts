@@ -7,9 +7,9 @@ export async function POST(req: NextRequest) {
   const sessionId = await getSessionId();
   const body = await req.json();
 
-  const { stampModelId, designSvg, printSvg, canvasJson, inkColor, bodyColor, metalColor, withWood, designService, unitPrice } = body;
+  const { productId, quantity, paperType, customText, unitPrice } = body;
 
-  if (!stampModelId || unitPrice == null) {
+  if (!productId || unitPrice == null) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
@@ -19,15 +19,10 @@ export async function POST(req: NextRequest) {
   // Add item
   await cartItemDb.create({
     cartId: cart.id,
-    stampModelId,
-    designSvg,
-    printSvg,
-    canvasJson,
-    inkColor,
-    bodyColor,
-    metalColor,
-    withWood: withWood ?? false,
-    designService: designService ?? false,
+    productId,
+    quantity: quantity ?? 1,
+    paperType: paperType ?? null,
+    customText: customText ?? null,
     unitPrice,
   });
 

@@ -1,15 +1,9 @@
 export interface CartItem {
   id: string;
-  stampModelId: string;
+  productId: string;
   quantity: number;
-  designSvg: string | null;
-  printSvg: string | null;
-  canvasJson: string | null;
-  inkColor: string | null;
-  bodyColor: string | null;
-  metalColor: string | null;
-  withWood: boolean;
-  designService: boolean;
+  paperType: string | null;
+  customText: string | null;
   unitPrice: number;
 }
 
@@ -24,15 +18,10 @@ export async function fetchCart(): Promise<Cart> {
 }
 
 export async function addToCart(item: {
-  stampModelId: string;
-  designSvg?: string;
-  printSvg?: string;
-  canvasJson?: string;
-  inkColor?: string;
-  bodyColor?: string;
-  metalColor?: string;
-  withWood?: boolean;
-  designService?: boolean;
+  productId: string;
+  quantity?: number;
+  paperType?: string;
+  customText?: string;
   unitPrice: number;
 }): Promise<Cart> {
   const res = await fetch("/api/cart/items", {

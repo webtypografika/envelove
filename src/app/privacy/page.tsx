@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Πολιτική Απορρήτου",
   description:
-    "Πολιτική απορρήτου και προστασίας προσωπικών δεδομένων του stamp.gr.",
+    "Πολιτική απορρήτου και προστασίας προσωπικών δεδομένων του envelove.gr.",
 };
 
 export default function PrivacyPage() {
@@ -24,11 +24,11 @@ export default function PrivacyPage() {
           </h2>
           <p>
             Υπεύθυνος επεξεργασίας των προσωπικών σας δεδομένων είναι η
-            επιχείρηση <strong>stamp.gr</strong>, με έδρα Καπετάν Χρονά 17, Νέο
+            επιχείρηση <strong>envelove.gr</strong>, με έδρα Καπετάν Χρονά 17, Νέο
             Ψυχικό 11525, Αθήνα. Για οποιοδήποτε ζήτημα σχετικά με τα
             προσωπικά σας δεδομένα, μπορείτε να επικοινωνήσετε μαζί μας στο{" "}
-            <a href="mailto:orders@stamp.gr" className="text-blue-600 hover:underline">
-              orders@stamp.gr
+            <a href="mailto:info@envelove.gr" className="text-blue-600 hover:underline">
+              info@envelove.gr
             </a>{" "}
             ή στο 210 67 28 760.
           </p>
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold text-gray-700 mb-3">
             2. Ποια Δεδομένα Συλλέγουμε
           </h2>
-          <p>Κατά την επίσκεψή σας στο stamp.gr, ενδέχεται να συλλέξουμε:</p>
+          <p>Κατά την επίσκεψή σας στο envelove.gr, ενδέχεται να συλλέξουμε:</p>
           <ul className="list-disc pl-6 space-y-1 mt-2">
             <li>
               <strong>Στοιχεία παραγγελίας:</strong> ονοματεπώνυμο, email,
@@ -53,7 +53,7 @@ export default function PrivacyPage() {
               προγράμματος περιήγησης, σελίδες που επισκεφθήκατε.
             </li>
             <li>
-              <strong>Σχέδια σφραγίδων:</strong> τα σχέδια που δημιουργείτε
+              <strong>Σχέδια προσκλητηρίων:</strong> τα σχέδια που δημιουργείτε
               μέσω του online editor αποθηκεύονται για την εκτέλεση της
               παραγγελίας σας.
             </li>
@@ -127,8 +127,8 @@ export default function PrivacyPage() {
           </ul>
           <p className="mt-2">
             Για την άσκηση των δικαιωμάτων σας, επικοινωνήστε μαζί μας στο{" "}
-            <a href="mailto:orders@stamp.gr" className="text-blue-600 hover:underline">
-              orders@stamp.gr
+            <a href="mailto:info@envelove.gr" className="text-blue-600 hover:underline">
+              info@envelove.gr
             </a>
             .
           </p>
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
             8. Cookies
           </h2>
           <p>
-            Το stamp.gr χρησιμοποιεί cookies για τη σωστή λειτουργία του
+            Το envelove.gr χρησιμοποιεί cookies για τη σωστή λειτουργία του
             ιστοτόπου (π.χ. καλάθι αγορών, session). Δεν χρησιμοποιούμε
             cookies παρακολούθησης τρίτων χωρίς τη συγκατάθεσή σας.
           </p>

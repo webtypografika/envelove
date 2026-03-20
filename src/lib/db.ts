@@ -1,5 +1,5 @@
 import { PrismaClient } from "@/generated/prisma/client";
-import type { Cart, CartItem, Customer, Order, OrderItem, MagicToken, SavedDesign } from "@/generated/prisma/client";
+import type { Cart, CartItem, Customer, Order, OrderItem, MagicToken } from "@/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import crypto from "crypto";
 
@@ -17,7 +17,7 @@ export type DbCustomer = Customer;
 export type DbOrder = Order;
 export type DbOrderItem = OrderItem;
 export type DbMagicToken = MagicToken;
-export type DbSavedDesign = SavedDesign;
+
 
 // ─── Helper: generate cuid-like ID ────────────────────────
 function cuid(): string {
@@ -60,31 +60,20 @@ export const cartDb = {
 export const cartItemDb = {
   async create(data: {
     cartId: string;
-    stampModelId: string;
-    designSvg?: string | null;
-    printSvg?: string | null;
-    canvasJson?: string | null;
-    inkColor?: string | null;
-    bodyColor?: string | null;
-    metalColor?: string | null;
-    withWood?: boolean;
-    designService?: boolean;
+    productId: string;
+    quantity?: number;
+    paperType?: string | null;
+    customText?: string | null;
     unitPrice: number;
   }): Promise<CartItem> {
     return prisma.cartItem.create({
       data: {
         id: cuid(),
         cartId: data.cartId,
-        stampModelId: data.stampModelId,
-        quantity: 1,
-        designSvg: data.designSvg ?? null,
-        printSvg: data.printSvg ?? null,
-        canvasJson: data.canvasJson ?? null,
-        inkColor: data.inkColor ?? null,
-        bodyColor: data.bodyColor ?? null,
-        metalColor: data.metalColor ?? null,
-        withWood: data.withWood ?? false,
-        designService: data.designService ?? false,
+        productId: data.productId,
+        quantity: data.quantity ?? 1,
+        paperType: data.paperType ?? null,
+        customText: data.customText ?? null,
         unitPrice: data.unitPrice,
       },
     });
@@ -228,18 +217,18 @@ export const orderDb = {
   },
 
   async nextOrderNumber(): Promise<string> {
-    const START = 11105;
+    const START = 1001;
     const last = await prisma.order.findFirst({
-      where: { orderNumber: { startsWith: "stamp-" } },
+      where: { orderNumber: { startsWith: "env-" } },
       orderBy: { orderNumber: "desc" },
       select: { orderNumber: true },
     });
     let next = START;
     if (last) {
-      const num = parseInt(last.orderNumber.replace("stamp-", ""), 10);
+      const num = parseInt(last.orderNumber.replace("env-", ""), 10);
       if (!isNaN(num) && num >= START) next = num + 1;
     }
-    return `stamp-${next}`;
+    return `env-${next}`;
   },
 
   async create(data: {
@@ -264,16 +253,10 @@ export const orderDb = {
     billingAddress?: string;
     notes?: string;
     items: Array<{
-      stampModelId: string;
+      productId: string;
       quantity: number;
-      designSvg?: string | null;
-      printSvg?: string | null;
-      canvasJson?: string | null;
-      inkColor?: string | null;
-      bodyColor?: string | null;
-      metalColor?: string | null;
-      withWood?: boolean;
-      designService?: boolean;
+      paperType?: string | null;
+      customText?: string | null;
       unitPrice: number;
       totalPrice: number;
     }>;
@@ -305,16 +288,10 @@ export const orderDb = {
         items: {
           create: data.items.map((item) => ({
             id: cuid(),
-            stampModelId: item.stampModelId,
+            productId: item.productId,
             quantity: item.quantity,
-            designSvg: item.designSvg ?? null,
-            printSvg: item.printSvg ?? null,
-            canvasJson: item.canvasJson ?? null,
-            inkColor: item.inkColor ?? null,
-            bodyColor: item.bodyColor ?? null,
-            metalColor: item.metalColor ?? null,
-            withWood: item.withWood ?? false,
-            designService: item.designService ?? false,
+            paperType: item.paperType ?? null,
+            customText: item.customText ?? null,
             unitPrice: item.unitPrice,
             totalPrice: item.totalPrice,
           })),
@@ -374,48 +351,3 @@ export const orderDb = {
   },
 };
 
-// ─── SavedDesign ──────────────────────────────────────────
-
-export const savedDesignDb = {
-  async findByCustomer(customerId: string): Promise<SavedDesign[]> {
-    return prisma.savedDesign.findMany({
-      where: { customerId },
-      orderBy: { createdAt: "desc" },
-    });
-  },
-
-  async findById(id: string): Promise<SavedDesign | null> {
-    return prisma.savedDesign.findUnique({ where: { id } });
-  },
-
-  async create(data: {
-    customerId: string;
-    name: string;
-    stampModelId: string;
-    designSvg?: string | null;
-    printSvg?: string | null;
-    inkColor?: string | null;
-    bodyColor?: string | null;
-    metalColor?: string | null;
-    withWood?: boolean;
-  }): Promise<SavedDesign> {
-    return prisma.savedDesign.create({
-      data: {
-        id: cuid(),
-        customerId: data.customerId,
-        name: data.name,
-        stampModelId: data.stampModelId,
-        designSvg: data.designSvg ?? null,
-        printSvg: data.printSvg ?? null,
-        inkColor: data.inkColor ?? null,
-        bodyColor: data.bodyColor ?? null,
-        metalColor: data.metalColor ?? null,
-        withWood: data.withWood ?? false,
-      },
-    });
-  },
-
-  async delete(id: string): Promise<void> {
-    await prisma.savedDesign.delete({ where: { id } });
-  },
-};

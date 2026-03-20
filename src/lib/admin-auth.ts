@@ -9,7 +9,7 @@ function getAdminToken(): string {
   if (!password) throw new Error("ADMIN_PASSWORD not set in environment");
   // Simple hash-like token derived from password
   const encoder = new TextEncoder();
-  const data = encoder.encode(password + "_stamp_admin_salt");
+  const data = encoder.encode(password + "_envelove_admin_salt");
   let hash = 0;
   for (const byte of data) {
     hash = ((hash << 5) - hash + byte) | 0;

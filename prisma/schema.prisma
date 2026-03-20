@@ -14,15 +14,6 @@ model Setting {
   value String
 }
 
-// ─── Canvas Templates ────────────────────────────────────
-
-model CanvasTemplate {
-  stampModelId String   @id
-  canvasJson   String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-}
-
 // ─── Designs ─────────────────────────────────────────────
 
 model DesignCategory {
@@ -62,9 +53,9 @@ model Font {
 // ─── Product Overrides ───────────────────────────────────
 
 model ProductOverride {
-  stampModelId String   @id
-  data         String   // JSON blob with override fields
-  updatedAt    DateTime @updatedAt
+  productId String   @id
+  data      String   // JSON blob with override fields
+  updatedAt DateTime @updatedAt
 }
 
 // ─── Customers ───────────────────────────────────────────
@@ -88,7 +79,6 @@ model Customer {
   orders       Order[]
   carts        Cart[]
   magicTokens  MagicToken[]
-  savedDesigns SavedDesign[]
 }
 
 model MagicToken {
@@ -118,19 +108,13 @@ model Cart {
 }
 
 model CartItem {
-  id           String  @id @default(cuid())
-  cartId       String
-  stampModelId String  // references static stamp model ID
-  quantity     Int     @default(1)
-  designSvg    String? // SVG with text elements (editable fonts)
-  printSvg     String? // SVG with text converted to outlines (paths)
-  canvasJson   String? // Fabric.js canvas JSON for re-editing
-  inkColor     String?
-  bodyColor    String?
-  metalColor   String? // for signs: "silver" | "gold"
-  withWood       Boolean @default(false) // for signs
-  designService  Boolean @default(false)
-  unitPrice      Float
+  id          String  @id @default(cuid())
+  cartId      String
+  productId   String  // references invitation model ID
+  quantity    Int     @default(1)
+  paperType   String? // smooth, cotton, laid, kraft
+  customText  String? // JSON with names, date, venue, etc.
+  unitPrice   Float
 
   cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
 
@@ -141,7 +125,7 @@ model CartItem {
 
 model Order {
   id              String   @id @default(cuid())
-  orderNumber     String   @unique // human-readable: STG-20260309-001
+  orderNumber     String   @unique // human-readable: ENV-20260309-001
   customerId      String?
   status          String   @default("pending") // pending, processing, completed, cancelled
   paymentMethod   String?  // vivawallet, paypal, cod, bank_transfer
@@ -187,42 +171,16 @@ model Order {
 }
 
 model OrderItem {
-  id           String  @id @default(cuid())
-  orderId      String
-  stampModelId String
-  quantity     Int     @default(1)
-  designSvg    String?
-  printSvg     String?
-  canvasJson   String? // Fabric.js canvas JSON for re-editing
-  inkColor     String?
-  bodyColor    String?
-  metalColor   String?
-  withWood       Boolean @default(false)
-  designService  Boolean @default(false)
-  unitPrice      Float
-  totalPrice     Float
+  id          String  @id @default(cuid())
+  orderId     String
+  productId   String
+  quantity    Int     @default(1)
+  paperType   String?
+  customText  String?
+  unitPrice   Float
+  totalPrice  Float
 
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   @@index([orderId])
-}
-
-// ─── Saved Designs ────────────────────────────────────────
-
-model SavedDesign {
-  id           String   @id @default(cuid())
-  customerId   String
-  name         String
-  stampModelId String
-  designSvg    String?
-  printSvg     String?
-  inkColor     String?
-  bodyColor    String?
-  metalColor   String?
-  withWood     Boolean  @default(false)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-
-  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
-  @@index([customerId])
 }

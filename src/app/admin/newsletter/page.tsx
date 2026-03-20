@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 const DEFAULT_HTML = `<div style="font-family:'Helvetica Neue',Arial,sans-serif;max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:0 0 12px 12px;overflow:hidden">
   <!-- Header -->
   <div style="background:#00a0e3;padding:24px 20px;text-align:center">
-    <a href="https://www.stamp.gr"><img src="https://www.stamp.gr/images/stamp%20logo%20white.svg" alt="Stamp.gr" style="height:38px" /></a>
+    <a href="https://www.envelove.gr"><img src="https://www.envelove.gr/images/logo-white.svg" alt="Envelove.gr" style="height:38px" /></a>
   </div>
 
   <!-- Hero -->
@@ -13,7 +13,7 @@ const DEFAULT_HTML = `<div style="font-family:'Helvetica Neue',Arial,sans-serif;
     <div style="display:inline-block;background:#e8f4fd;border-radius:20px;padding:5px 16px;margin-bottom:16px">
       <span style="color:#00a0e3;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase">Ανανεωμένο</span>
     </div>
-    <h1 style="color:#1a1a1a;font-size:28px;margin:0 0 10px;font-weight:800;letter-spacing:-0.5px;line-height:1.2">Το stamp.gr<br/>αλλάζει σελίδα</h1>
+    <h1 style="color:#1a1a1a;font-size:28px;margin:0 0 10px;font-weight:800;letter-spacing:-0.5px;line-height:1.2">Το envelove.gr<br/>αλλάζει σελίδα</h1>
     <div style="width:40px;height:3px;background:#00a0e3;margin:16px auto;border-radius:2px"></div>
     <p style="color:#888;font-size:14px;margin:0;line-height:1.5">Πιο γρήγορο, πιο εύχρηστο, πιο σύγχρονο</p>
   </div>
@@ -21,7 +21,7 @@ const DEFAULT_HTML = `<div style="font-family:'Helvetica Neue',Arial,sans-serif;
   <!-- Greeting -->
   <div style="padding:32px 40px 8px">
     <p style="color:#333;font-size:15px;line-height:1.8;margin:0">Αγαπητέ/ή <strong>{{name}}</strong>,</p>
-    <p style="color:#555;font-size:15px;line-height:1.8;margin:10px 0 0">Με χαρά σας ενημερώνουμε ότι το <strong>stamp.gr</strong> ανανεώθηκε πλήρως. Δείτε τι αλλάζει:</p>
+    <p style="color:#555;font-size:15px;line-height:1.8;margin:10px 0 0">Με χαρά σας ενημερώνουμε ότι το <strong>envelove.gr</strong> ανανεώθηκε πλήρως. Δείτε τι αλλάζει:</p>
   </div>
 
   <!-- Feature 1 -->
@@ -50,8 +50,8 @@ const DEFAULT_HTML = `<div style="font-family:'Helvetica Neue',Arial,sans-serif;
             <div style="width:36px;height:36px;background:#00a0e3;border-radius:50%;text-align:center;line-height:36px;color:#fff;font-size:15px;font-weight:700">2</div>
           </td>
           <td style="vertical-align:top;padding-left:14px">
-            <div style="color:#1a1a1a;font-weight:700;font-size:15px;margin-bottom:6px">Βελτιωμένος σχεδιαστής σφραγίδων</div>
-            <div style="color:#777;font-size:13px;line-height:1.7;margin-bottom:4px">Σχεδιάστε τη σφραγίδα σας online σε πραγματικό χρόνο:</div>
+            <div style="color:#1a1a1a;font-weight:700;font-size:15px;margin-bottom:6px">Βελτιωμένος σχεδιαστής προσκλητηρίων</div>
+            <div style="color:#777;font-size:13px;line-height:1.7;margin-bottom:4px">Σχεδιάστε το προσκλητήριό σας online σε πραγματικό χρόνο:</div>
             <table style="width:100%;margin:8px 0 0"><tr><td style="padding:3px 0;color:#555;font-size:13px">
               <span style="color:#00a0e3;margin-right:6px">&#10003;</span> Επιλογή γραμματοσειράς, μεγέθους &amp; διάταξης
             </td></tr><tr><td style="padding:3px 0;color:#555;font-size:13px">
@@ -63,7 +63,7 @@ const DEFAULT_HTML = `<div style="font-family:'Helvetica Neue',Arial,sans-serif;
         </tr></table>
         <!-- Editor screenshot -->
         <div style="padding:16px 28px 4px">
-          <a href="https://www.stamp.gr"><img src="https://www.stamp.gr/images/editor-screenshot.png" alt="Stamp.gr Editor" style="width:100%;border-radius:8px;border:1px solid #e0e0e0;box-shadow:0 2px 8px rgba(0,0,0,0.06)" /></a>
+          <a href="https://www.envelove.gr"><img src="https://www.envelove.gr/images/editor-screenshot.png" alt="Envelove.gr Editor" style="width:100%;border-radius:8px;border:1px solid #e0e0e0;box-shadow:0 2px 8px rgba(0,0,0,0.06)" /></a>
         </div>
       </td>
     </tr></table>
@@ -123,7 +123,7 @@ const DEFAULT_HTML = `<div style="font-family:'Helvetica Neue',Arial,sans-serif;
           </td>
           <td style="vertical-align:top;padding-left:14px">
             <div style="color:#1a1a1a;font-weight:700;font-size:15px;margin-bottom:6px">Αποστολή 24 ωρών</div>
-            <div style="color:#777;font-size:13px;line-height:1.6">Ίδια αξιοπιστία &mdash; η σφραγίδα σας σε μία μέρα, πανελλαδικά.</div>
+            <div style="color:#777;font-size:13px;line-height:1.6">Ίδια αξιοπιστία &mdash; το προσκλητήριό σας σε μία μέρα, πανελλαδικά.</div>
           </td>
         </tr></table>
       </td>
@@ -132,16 +132,16 @@ const DEFAULT_HTML = `<div style="font-family:'Helvetica Neue',Arial,sans-serif;
 
   <!-- CTA -->
   <div style="padding:36px 40px 40px;text-align:center">
-    <a href="https://www.stamp.gr" style="background:#00a0e3;color:#ffffff;padding:16px 48px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px;display:inline-block;letter-spacing:0.3px;box-shadow:0 4px 12px rgba(0,160,227,0.3)">Δείτε το νέο stamp.gr</a>
+    <a href="https://www.envelove.gr" style="background:#00a0e3;color:#ffffff;padding:16px 48px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px;display:inline-block;letter-spacing:0.3px;box-shadow:0 4px 12px rgba(0,160,227,0.3)">Δείτε το νέο envelove.gr</a>
   </div>
 
   <!-- Closing -->
   <div style="padding:0 40px 32px">
     <div style="border-top:1px solid #eee;padding-top:24px">
       <p style="color:#555;font-size:14px;line-height:1.6;margin:0">Για οποιαδήποτε απορία, είμαστε πάντα δίπλα σας.</p>
-      <p style="color:#1a1a1a;font-size:14px;line-height:1.6;margin:14px 0 0;font-weight:700">Η ομάδα του Stamp.gr</p>
+      <p style="color:#1a1a1a;font-size:14px;line-height:1.6;margin:14px 0 0;font-weight:700">Η ομάδα του Envelove.gr</p>
       <p style="color:#aaa;font-size:13px;margin:4px 0 0">
-        <a href="tel:2106728760" style="color:#00a0e3;text-decoration:none">210 67 28 760</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="mailto:orders@stamp.gr" style="color:#00a0e3;text-decoration:none">orders@stamp.gr</a>
+        <a href="tel:2106728760" style="color:#00a0e3;text-decoration:none">210 67 28 760</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="mailto:info@envelove.gr" style="color:#00a0e3;text-decoration:none">info@envelove.gr</a>
       </p>
     </div>
   </div>
@@ -149,13 +149,13 @@ const DEFAULT_HTML = `<div style="font-family:'Helvetica Neue',Arial,sans-serif;
   <!-- Footer -->
   <div style="background:#f7f8f9;padding:20px 40px;text-align:center;border-top:1px solid #eee">
     <p style="color:#bbb;font-size:11px;margin:0;line-height:1.7">
-      &copy; 2026 stamp.gr &mdash; Καπετάν Χρονά 17, Νέο Ψυχικό 11525
+      &copy; 2026 envelove.gr &mdash; Καπετάν Χρονά 17, Νέο Ψυχικό 11525
     </p>
   </div>
 </div>`;
 
 export default function NewsletterPage() {
-  const [subject, setSubject] = useState("Το stamp.gr ανανεώθηκε — Δείτε τι νέο υπάρχει!");
+  const [subject, setSubject] = useState("Το envelove.gr ανανεώθηκε — Δείτε τι νέο υπάρχει!");
   const [html, setHtml] = useState(DEFAULT_HTML);
   const [testEmail, setTestEmail] = useState("");
   const [customerCount, setCustomerCount] = useState<number | null>(null);

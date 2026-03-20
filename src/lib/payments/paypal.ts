@@ -61,7 +61,7 @@ export async function createPayPalOrder(
       purchase_units: [
         {
           reference_id: orderNumber,
-          description: `Παραγγελία ${orderNumber} - stamp.gr`,
+          description: `Παραγγελία ${orderNumber} - envelove.gr`,
           amount: {
             currency_code: "EUR",
             value: amountInEuros.toFixed(2),
@@ -69,7 +69,7 @@ export async function createPayPalOrder(
         },
       ],
       application_context: {
-        brand_name: "stamp.gr",
+        brand_name: "envelove.gr",
         locale: "el-GR",
         return_url: `${process.env.NEXT_PUBLIC_URL}/api/payments/paypal/return`,
         cancel_url: `${process.env.NEXT_PUBLIC_URL}/checkout?cancelled=true`,

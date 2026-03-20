@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { stampModels } from "@/data/stamps";
 
 interface CustomerResult {
   id: string;
@@ -19,12 +18,12 @@ interface CustomerResult {
 }
 
 interface OrderItemDraft {
-  stampModelId: string;
+  productId: string;
   name: string;
   quantity: number;
   unitPrice: number;
-  inkColor: string;
-  bodyColor: string;
+  paperType: string;
+  customText: string;
 }
 
 function NewOrderContent() {
@@ -138,24 +137,16 @@ function NewOrderContent() {
 
   const addItem = () => {
     if (!selectedModel) return;
-    const model = stampModels.find((m) => m.id === selectedModel);
-    if (!model) return;
-
-    const defaultInk = model.inkColors?.[0] === "blue" ? "#2563eb"
-      : model.inkColors?.[0] === "black" ? "#111827"
-      : model.inkColors?.[0] === "red" ? "#dc2626"
-      : model.inkColors?.[0] === "green" ? "#16a34a"
-      : "#2563eb";
 
     setItems([
       ...items,
       {
-        stampModelId: model.id,
-        name: model.name,
+        productId: selectedModel,
+        name: selectedModel,
         quantity: 1,
-        unitPrice: model.price,
-        inkColor: defaultInk,
-        bodyColor: model.bodyColors?.[0] || "",
+        unitPrice: 0,
+        paperType: "",
+        customText: "",
       },
     ]);
     setSelectedModel("");
@@ -348,9 +339,7 @@ function NewOrderContent() {
 
             {items.length > 0 && (
               <div className="space-y-3 mb-4">
-                {items.map((item, i) => {
-                  const model = stampModels.find((m) => m.id === item.stampModelId);
-                  return (
+                {items.map((item, i) => (
                     <div key={i} className="pb-3 border-b border-gray-100 last:border-0 last:pb-0 space-y-2">
                       <div className="flex items-center gap-3">
                         <div className="flex-1">
@@ -386,66 +375,40 @@ function NewOrderContent() {
                           </button>
                         </div>
                       </div>
-                      {/* Color selectors */}
-                      {model && model.category !== "signs" && (
-                        <div className="flex gap-3 pl-1">
-                          {model.inkColors.length > 0 && (
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs text-gray-400">Μελάνι:</span>
-                              {model.inkColors.map((c) => {
-                                const hex = c === "blue" ? "#2563eb" : c === "black" ? "#111827" : c === "red" ? "#dc2626" : "#16a34a";
-                                return (
-                                  <button
-                                    key={c}
-                                    type="button"
-                                    onClick={() => updateItem(i, "inkColor", hex)}
-                                    className={`w-6 h-6 rounded-full border-2 transition ${
-                                      item.inkColor === hex ? "border-blue-500 ring-1 ring-blue-200" : "border-gray-200"
-                                    }`}
-                                    style={{ backgroundColor: hex }}
-                                    title={c === "blue" ? "Μπλε" : c === "black" ? "Μαύρο" : c === "red" ? "Κόκκινο" : "Πράσινο"}
-                                  />
-                                );
-                              })}
-                            </div>
-                          )}
-                          {model.bodyColors.length > 0 && (
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs text-gray-400">Συσκευή:</span>
-                              <select
-                                value={item.bodyColor}
-                                onChange={(e) => updateItem(i, "bodyColor", e.target.value)}
-                                className="border border-gray-200 rounded px-1.5 py-0.5 text-xs"
-                              >
-                                {model.bodyColors.map((bc) => (
-                                  <option key={bc} value={bc}>
-                                    {bc === "black" ? "Μαύρο" : bc === "grey" ? "Γκρι" : bc === "white" ? "Λευκό" : bc === "blue" ? "Μπλε" : bc === "red" ? "Κόκκινο" : bc === "green" ? "Πράσινο" : "Ροζ"}
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-                          )}
+                      <div className="flex gap-3 pl-1">
+                        <div className="flex-1">
+                          <label className="text-xs text-gray-400">Χαρτί</label>
+                          <input
+                            type="text"
+                            value={item.paperType}
+                            onChange={(e) => updateItem(i, "paperType", e.target.value)}
+                            placeholder="Τύπος χαρτιού..."
+                            className="w-full border border-gray-200 rounded px-2 py-1 text-xs mt-0.5"
+                          />
                         </div>
-                      )}
+                        <div className="flex-1">
+                          <label className="text-xs text-gray-400">Κείμενο</label>
+                          <input
+                            type="text"
+                            value={item.customText}
+                            onChange={(e) => updateItem(i, "customText", e.target.value)}
+                            placeholder="Κείμενο πελάτη..."
+                            className="w-full border border-gray-200 rounded px-2 py-1 text-xs mt-0.5"
+                          />
+                        </div>
+                      </div>
                     </div>
-                  );
-                })}
+                ))}
               </div>
             )}
 
             <div className="flex gap-2">
-              <select
+              <input
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
+                placeholder="Product ID..."
                 className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm"
-              >
-                <option value="">Επιλέξτε προϊόν...</option>
-                {stampModels.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.name} — €{m.price}
-                  </option>
-                ))}
-              </select>
+              />
               <button
                 onClick={addItem}
                 disabled={!selectedModel}

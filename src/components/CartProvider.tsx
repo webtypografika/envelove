@@ -10,15 +10,10 @@ interface CartContextType {
   count: number;
   total: number;
   addItem: (item: {
-    stampModelId: string;
-    designSvg?: string;
-    printSvg?: string;
-    canvasJson?: string;
-    inkColor?: string;
-    bodyColor?: string;
-    metalColor?: string;
-    withWood?: boolean;
-    designService?: boolean;
+    productId: string;
+    quantity?: number;
+    paperType?: string;
+    customText?: string;
     unitPrice: number;
   }) => Promise<void>;
   updateItem: (id: string, quantity: number) => Promise<void>;

@@ -25,15 +25,11 @@ export async function GET(req: NextRequest, { params }: { params: Params }) {
   return NextResponse.json({
     item: {
       id: item.id,
-      stampModelId: item.stampModelId,
-      canvasJson: item.canvasJson,
-      designSvg: item.designSvg,
-      inkColor: item.inkColor,
-      bodyColor: item.bodyColor,
-      metalColor: item.metalColor,
-      withWood: item.withWood,
-      unitPrice: item.unitPrice,
+      productId: item.productId,
       quantity: item.quantity,
+      paperType: item.paperType,
+      customText: item.customText,
+      unitPrice: item.unitPrice,
     },
   });
 }

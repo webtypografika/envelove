@@ -5,12 +5,10 @@ import Link from "next/link";
 
 interface OrderItem {
   id: string;
-  stampModelId: string;
+  productId: string;
   quantity: number;
   unitPrice: number;
   totalPrice: number;
-  metalColor: string | null;
-  withWood: boolean;
 }
 
 interface Order {

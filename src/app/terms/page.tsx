@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Όροι Χρήσης",
   description:
-    "Όροι χρήσης και πολιτική αγορών του ηλεκτρονικού καταστήματος stamp.gr.",
+    "Όροι χρήσης και πολιτική αγορών του ηλεκτρονικού καταστήματος envelove.gr.",
 };
 
 export default function TermsPage() {
@@ -23,8 +23,8 @@ export default function TermsPage() {
             1. Γενικά
           </h2>
           <p>
-            Το <strong>stamp.gr</strong> είναι ηλεκτρονικό κατάστημα
-            σφραγίδων και επιγραφών με έδρα την Αθήνα (Καπετάν Χρονά 17, Νέο
+            Το <strong>envelove.gr</strong> είναι ηλεκτρονικό κατάστημα
+            προσκλητηρίων με έδρα την Αθήνα (Καπετάν Χρονά 17, Νέο
             Ψυχικό 11525). Η χρήση του ιστοτόπου και η πραγματοποίηση
             παραγγελιών προϋποθέτει την αποδοχή των παρακάτω όρων.
           </p>
@@ -65,7 +65,7 @@ export default function TermsPage() {
               έχετε δηλώσει.
             </li>
             <li>
-              Το σχέδιο της σφραγίδας που δημιουργείτε στον online editor
+              Το σχέδιο του προσκλητηρίου που δημιουργείτε στον online editor
               αποτελεί μέρος της παραγγελίας. Βεβαιωθείτε ότι είναι σωστό πριν
               την υποβολή.
             </li>
@@ -78,7 +78,7 @@ export default function TermsPage() {
 
         <section>
           <h2 className="text-xl font-semibold text-gray-700 mb-3">
-            4. Σχεδιασμός Σφραγίδων
+            4. Σχεδιασμός Προσκλητηρίων
           </h2>
           <ul className="list-disc pl-6 space-y-1">
             <li>
@@ -140,7 +140,7 @@ export default function TermsPage() {
           <p>
             Σύμφωνα με την ελληνική και ευρωπαϊκή νομοθεσία, έχετε δικαίωμα
             υπαναχώρησης εντός <strong>14 ημερολογιακών ημερών</strong> από την
-            παραλαβή. Ωστόσο, σφραγίδες που κατασκευάζονται{" "}
+            παραλαβή. Ωστόσο, προσκλητήρια που κατασκευάζονται{" "}
             <strong>κατά παραγγελία</strong> σύμφωνα με τις προδιαγραφές του
             πελάτη <strong>εξαιρούνται</strong> από το δικαίωμα υπαναχώρησης
             (άρθρο 3ιγ, Ν. 2251/1994), καθώς αποτελούν εξατομικευμένα
@@ -181,7 +181,7 @@ export default function TermsPage() {
           </h2>
           <p>
             Το σύνολο του περιεχομένου του ιστοτόπου (κείμενα, εικόνες,
-            λογότυπα, σχεδιασμός) αποτελεί πνευματική ιδιοκτησία του stamp.gr
+            λογότυπα, σχεδιασμός) αποτελεί πνευματική ιδιοκτησία του envelove.gr
             και προστατεύεται από την ελληνική και ευρωπαϊκή νομοθεσία.
             Απαγορεύεται η αντιγραφή, αναπαραγωγή ή εκμετάλλευση χωρίς
             γραπτή άδεια.
@@ -209,8 +209,8 @@ export default function TermsPage() {
           <ul className="list-none mt-2 space-y-1">
             <li>
               Email:{" "}
-              <a href="mailto:orders@stamp.gr" className="text-blue-600 hover:underline">
-                orders@stamp.gr
+              <a href="mailto:info@envelove.gr" className="text-blue-600 hover:underline">
+                info@envelove.gr
               </a>
             </li>
             <li>

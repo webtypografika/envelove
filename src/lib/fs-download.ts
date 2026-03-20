@@ -1,7 +1,7 @@
 // File System Access API utility for saving files to a user-chosen folder.
 // Chrome/Edge only. Falls back to normal <a> download on unsupported browsers.
 
-const DB_NAME = "stamp-fs";
+const DB_NAME = "envelove-fs";
 const STORE_NAME = "handles";
 const HANDLE_KEY = "download-folder";
 

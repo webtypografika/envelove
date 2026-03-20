@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma, customerDb, orderDb } from "@/lib/db";
 
 // WooCommerce API credentials (one-time migration tool)
-const WC_URL = "https://www.stamp.gr/wp-json/wc/v3/";
+const WC_URL = "https://www.envelove.gr/wp-json/wc/v3/";
 const WC_KEY = "ck_61bef681a8ff8ddd3a9a0460c3816b6220e6235e";
 const WC_SECRET = "cs_c7f240787c2ecf406fe26c330a64eea2f9ffcc82";
 
@@ -181,7 +181,7 @@ async function importOrders(page: number) {
         price: string;
         total: string;
       }) => ({
-        stampModelId: (item.sku || item.name || "unknown").substring(0, 50),
+        productId: (item.sku || item.name || "unknown").substring(0, 50),
         quantity: item.quantity || 1,
         unitPrice: parseFloat(item.price || "0"),
         totalPrice: parseFloat(item.total || "0"),

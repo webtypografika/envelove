@@ -127,7 +127,7 @@ function SuccessContent() {
         <h1 className="text-2xl font-bold text-gray-700 mb-3">Πρόβλημα με την πληρωμή</h1>
         <p className="text-gray-500 mb-2">{errorMessage}</p>
         <p className="text-gray-400 text-sm mb-8">
-          Αν χρεωθήκατε, επικοινωνήστε μαζί μας στο 210 67 28 760 ή orders@stamp.gr
+          Αν χρεωθήκατε, επικοινωνήστε μαζί μας στο 210 67 28 760 ή info@envelove.gr
         </p>
         <div className="flex gap-4 justify-center">
           <Link
@@ -169,7 +169,7 @@ function SuccessContent() {
       <p className="text-gray-500 mb-8">
         {isInStore
           ? "Θα ενημερωθείτε με email όταν η παραγγελία σας είναι έτοιμη για παραλαβή."
-          : "Θα λάβετε email επιβεβαίωσης σύντομα. Η σφραγίδα σας θα αποσταλεί εντός 24 ωρών."}
+          : "Θα λάβετε email επιβεβαίωσης σύντομα. Το προσκλητήριό σας θα αποσταλεί εντός 24 ωρών."}
       </p>
 
       <div className="bg-gray-50 rounded-xl border border-gray-200 p-6 mb-8 text-left">
@@ -223,7 +223,7 @@ function SuccessContent() {
           Αρχική Σελίδα
         </Link>
         <Link
-          href="/sfragides"
+          href="/prosklitria"
           className="border border-gray-300 text-gray-700 font-semibold py-3 px-8 rounded-lg hover:bg-gray-50 transition"
         >
           Συνέχεια Αγορών

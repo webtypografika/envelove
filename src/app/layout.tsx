@@ -15,20 +15,20 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Stamp.gr - Σφραγίδες Online σε Πραγματικό Χρόνο",
-    template: "%s | Stamp.gr",
+    default: "Envelove.gr - Προσκλητήρια Online",
+    template: "%s | Envelove.gr",
   },
   description:
-    "Σχεδιάστε και παραγγείλετε τη σφραγίδα σας online. Αυτόματες, στρογγυλές, τετράγωνες, τσέπης. Αποστολή εντός 24 ωρών πανελλαδικά.",
+    "Βρείτε και παραγγείλετε προσκλητήρια γάμου, βάπτισης, αρραβώνα. Μοναδικά σχέδια, ποιοτική εκτύπωση, αποστολή πανελλαδικά.",
   keywords: [
-    "σφραγίδες",
-    "σφραγίδα online",
-    "stamp",
-    "trodat",
-    "αυτόματη σφραγίδα",
-    "σφραγίδα εταιρείας",
+    "προσκλητήρια",
+    "προσκλητήρια γάμου",
+    "προσκλητήρια βάπτισης",
+    "προσκλήσεις",
+    "wedding invitations",
+    "envelove",
   ],
-  metadataBase: new URL("https://www.stamp.gr"),
+  metadataBase: new URL("https://www.envelove.gr"),
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
@@ -44,40 +44,40 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Stamp.gr - Σφραγίδες Online",
+    title: "Envelove.gr - Προσκλητήρια Online",
     description:
-      "Σχεδιάστε τη σφραγίδα σας σε πραγματικό χρόνο με τον online editor μας.",
-    url: "https://www.stamp.gr",
-    siteName: "Stamp.gr",
+      "Βρείτε μοναδικά προσκλητήρια γάμου, βάπτισης και αρραβώνα. Ποιοτική εκτύπωση, αποστολή πανελλαδικά.",
+    url: "https://www.envelove.gr",
+    siteName: "Envelove.gr",
     locale: "el_GR",
     type: "website",
     images: [
       {
-        url: "https://www.stamp.gr/images/logo.png",
+        url: "https://www.envelove.gr/images/logo.png",
         width: 800,
         height: 600,
-        alt: "Stamp.gr — Σφραγίδες Online",
+        alt: "Envelove.gr — Προσκλητήρια Online",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Stamp.gr - Σφραγίδες Online",
+    title: "Envelove.gr - Προσκλητήρια Online",
     description:
-      "Σχεδιάστε και παραγγείλετε τη σφραγίδα σας online. Αποστολή εντός 24 ωρών.",
-    images: ["https://www.stamp.gr/images/logo.png"],
+      "Βρείτε και παραγγείλετε μοναδικά προσκλητήρια γάμου, βάπτισης, αρραβώνα. Αποστολή πανελλαδικά.",
+    images: ["https://www.envelove.gr/images/logo.png"],
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Store",
-  name: "Stamp.gr",
+  name: "Envelove.gr",
   description:
-    "Σχεδιάστε και παραγγείλετε τη σφραγίδα σας online. Αυτόματες, στρογγυλές, τετράγωνες, τσέπης. Αποστολή εντός 24 ωρών.",
-  url: "https://www.stamp.gr",
+    "Βρείτε και παραγγείλετε μοναδικά προσκλητήρια γάμου, βάπτισης, αρραβώνα. Ποιοτική εκτύπωση, αποστολή πανελλαδικά.",
+  url: "https://www.envelove.gr",
   telephone: ["+302106728760", "+306932545983"],
-  email: "orders@stamp.gr",
+  email: "info@envelove.gr",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Καπετάν Χρονά 17",
@@ -126,15 +126,9 @@ const jsonLd = {
       availableLanguage: "Greek",
     },
   ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "127",
-    bestRating: "5",
-  },
   sameAs: [
-    "https://www.facebook.com/stamp.gr",
-    "https://www.instagram.com/stamp.gr",
+    "https://www.facebook.com/envelove.gr",
+    "https://www.instagram.com/envelove.gr",
   ],
 };
 
@@ -146,12 +140,10 @@ export default function RootLayout({
   return (
     <html lang="el" className={inter.className}>
       <head>
-        <meta name="google-site-verification" content="NnX2h1GGBBr2lBrEENeGF3f4t63FHHH_x3CeHubOwg0" />
         {/* Google Fonts preconnect removed — Inter is self-hosted by Next.js */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="alternate" hrefLang="el" href="https://www.stamp.gr" />
-        <link rel="alternate" hrefLang="x-default" href="https://www.stamp.gr" />
-        {/* Editor fonts loaded dynamically in StampEditor component */}
+        <link rel="alternate" hrefLang="el" href="https://www.envelove.gr" />
+        <link rel="alternate" hrefLang="x-default" href="https://www.envelove.gr" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

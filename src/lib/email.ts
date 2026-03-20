@@ -11,8 +11,8 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const FROM = `"Stamp.gr" <${process.env.SMTP_USER}>`;
-const ADMIN_EMAIL = process.env.CONTACT_EMAIL || "orders@stamp.gr";
+const FROM = `"Envelove.gr" <${process.env.SMTP_USER}>`;
+const ADMIN_EMAIL = process.env.CONTACT_EMAIL || "info@envelove.gr";
 
 interface OrderEmailData {
   orderNumber: string;
@@ -29,10 +29,9 @@ interface OrderEmailData {
   bankIban?: string;
   bankBeneficiary?: string;
   items: {
-    stampModelId: string;
+    productId: string;
     quantity: number;
     unitPrice: number;
-    printSvg?: string | null;
   }[];
 }
 
@@ -53,7 +52,7 @@ function orderItemsHtml(items: OrderEmailData["items"]) {
     .map(
       (item) =>
         `<tr>
-          <td style="padding:8px;border-bottom:1px solid #eee">${item.stampModelId}</td>
+          <td style="padding:8px;border-bottom:1px solid #eee">${item.productId}</td>
           <td style="padding:8px;border-bottom:1px solid #eee;text-align:center">${item.quantity}</td>
           <td style="padding:8px;border-bottom:1px solid #eee;text-align:right">${formatPrice(item.unitPrice)}</td>
         </tr>`
@@ -62,16 +61,16 @@ function orderItemsHtml(items: OrderEmailData["items"]) {
 }
 
 export async function sendMagicLink(email: string, token: string) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.stamp.gr";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.envelove.gr";
   const link = `${siteUrl}/auth/verify?token=${token}`;
 
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
       <div style="background:#00a0e3;padding:20px;text-align:center">
-        <a href="https://www.stamp.gr"><img src="https://www.stamp.gr/images/stamp%20logo%20white.svg" alt="Stamp.gr - Σφραγίδες Online" style="height:40px" /></a>
+        <a href="https://www.envelove.gr"><img src="https://www.envelove.gr/images/logo-white.svg" alt="Envelove.gr - Προσκλητήρια Online" style="height:40px" /></a>
       </div>
       <div style="padding:30px 20px">
-        <h2 style="color:#333;margin-bottom:10px">Σύνδεση στο Stamp.gr</h2>
+        <h2 style="color:#333;margin-bottom:10px">Σύνδεση στο Envelove.gr</h2>
         <p style="color:#555;line-height:1.6">
           Πατήστε τον παρακάτω σύνδεσμο για να συνδεθείτε στον λογαριασμό σας:
         </p>
@@ -90,7 +89,7 @@ export async function sendMagicLink(email: string, token: string) {
         </p>
       </div>
       <div style="background:#f5f5f5;padding:15px;text-align:center;font-size:12px;color:#999">
-        &copy; ${new Date().getFullYear()} stamp.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
+        &copy; ${new Date().getFullYear()} envelove.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
       </div>
     </div>
   `;
@@ -98,7 +97,7 @@ export async function sendMagicLink(email: string, token: string) {
   await transporter.sendMail({
     from: FROM,
     to: email,
-    subject: "Σύνδεση στο Stamp.gr",
+    subject: "Σύνδεση στο Envelove.gr",
     html,
   });
 }
@@ -107,7 +106,7 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
       <div style="background:#00a0e3;padding:20px;text-align:center">
-        <a href="https://www.stamp.gr"><img src="https://www.stamp.gr/images/stamp%20logo%20white.svg" alt="Stamp.gr - Σφραγίδες Online" style="height:40px" /></a>
+        <a href="https://www.envelove.gr"><img src="https://www.envelove.gr/images/logo-white.svg" alt="Envelove.gr - Προσκλητήρια Online" style="height:40px" /></a>
       </div>
       <div style="padding:20px">
         <h2 style="color:#333">Επιβεβαίωση Παραγγελίας</h2>
@@ -152,41 +151,21 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
 
         <p style="color:#666;font-size:14px">
           Θα ενημερωθείτε με email για την πορεία της παραγγελίας σας.<br/>
-          Για οποιαδήποτε απορία: <a href="mailto:orders@stamp.gr">orders@stamp.gr</a> | 210 67 28 760
+          Για οποιαδήποτε απορία: <a href="mailto:info@envelove.gr">info@envelove.gr</a> | 210 67 28 760
         </p>
       </div>
       <div style="background:#f5f5f5;padding:15px;text-align:center;font-size:12px;color:#999">
-        &copy; ${new Date().getFullYear()} stamp.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
+        &copy; ${new Date().getFullYear()} envelove.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
       </div>
     </div>
   `;
 
-  // Generate PDF attachments from printSvg (outlined SVGs)
-  const attachments: { filename: string; content: Buffer; contentType: string }[] = [];
-  for (let i = 0; i < data.items.length; i++) {
-    const item = data.items[i];
-    if (item.printSvg) {
-      try {
-        const { svgToPdfBuffer } = await import("@/lib/svg-to-pdf");
-        const pdfBuffer = await svgToPdfBuffer(item.printSvg);
-        attachments.push({
-          filename: `maketa-${item.stampModelId}.pdf`,
-          content: pdfBuffer,
-          contentType: "application/pdf",
-        });
-      } catch (err) {
-        console.error(`Failed to generate PDF for item ${item.stampModelId}:`, err);
-      }
-    }
-  }
-
-  // Send to customer (with PDF attachments)
+  // Send to customer
   await transporter.sendMail({
     from: FROM,
     to: data.customerEmail,
-    subject: `Επιβεβαίωση Παραγγελίας ${data.orderNumber} | stamp.gr`,
+    subject: `Επιβεβαίωση Παραγγελίας ${data.orderNumber} | envelove.gr`,
     html,
-    attachments,
   });
 
   // Send notification to admin
@@ -222,8 +201,8 @@ export async function sendOrderStatusUpdate(
   };
 
   const subject = isPickupCompleted
-    ? `Η παραγγελία σας είναι έτοιμη για παραλαβή | stamp.gr`
-    : `Ενημέρωση Παραγγελίας ${orderNumber} | stamp.gr`;
+    ? `Η παραγγελία σας είναι έτοιμη για παραλαβή | envelove.gr`
+    : `Ενημέρωση Παραγγελίας ${orderNumber} | envelove.gr`;
 
   const trackingHtml = trackingNumber
     ? `<p><strong>Αριθμός αποστολής:</strong> ${trackingNumber}</p>`
@@ -249,16 +228,16 @@ export async function sendOrderStatusUpdate(
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
         <div style="background:#00a0e3;padding:20px;text-align:center">
-          <a href="https://www.stamp.gr"><img src="https://www.stamp.gr/images/stamp%20logo%20white.svg" alt="Stamp.gr - Σφραγίδες Online" style="height:40px" /></a>
+          <a href="https://www.envelove.gr"><img src="https://www.envelove.gr/images/logo-white.svg" alt="Envelove.gr - Προσκλητήρια Online" style="height:40px" /></a>
         </div>
         <div style="padding:20px">
           ${bodyHtml}
           <p style="color:#666;font-size:14px">
-            Για οποιαδήποτε απορία: <a href="mailto:orders@stamp.gr">orders@stamp.gr</a> | 210 67 28 760
+            Για οποιαδήποτε απορία: <a href="mailto:info@envelove.gr">info@envelove.gr</a> | 210 67 28 760
           </p>
         </div>
         <div style="background:#f5f5f5;padding:15px;text-align:center;font-size:12px;color:#999">
-          &copy; ${new Date().getFullYear()} stamp.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
+          &copy; ${new Date().getFullYear()} envelove.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
         </div>
       </div>
     `,

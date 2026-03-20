@@ -45,12 +45,12 @@ function formatPrice(n: number) {
 
 // Sample data
 const sample = {
-  orderNumber: "stamp-11105",
+  orderNumber: "env-1001",
   customerName: "Γιάννης Παπαδόπουλος",
   customerEmail: "giannis@example.com",
   items: [
-    { stampModelId: "printy-4912", quantity: 2, unitPrice: 15.9 },
-    { stampModelId: "printy-4927", quantity: 1, unitPrice: 22.5 },
+    { productId: "gamou-classic-01", quantity: 50, unitPrice: 2.5 },
+    { productId: "gamou-floral-01", quantity: 30, unitPrice: 3.0 },
   ],
   subtotal: 54.3,
   shippingCost: 0,
@@ -69,7 +69,7 @@ function confirmationHtml(paymentMethod: string) {
     .map(
       (item) =>
         `<tr>
-          <td style="padding:8px;border-bottom:1px solid #eee">${item.stampModelId}</td>
+          <td style="padding:8px;border-bottom:1px solid #eee">${item.productId}</td>
           <td style="padding:8px;border-bottom:1px solid #eee;text-align:center">${item.quantity}</td>
           <td style="padding:8px;border-bottom:1px solid #eee;text-align:right">${formatPrice(item.unitPrice)}</td>
         </tr>`
@@ -90,7 +90,7 @@ function confirmationHtml(paymentMethod: string) {
   return `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
       <div style="background:#00a0e3;padding:20px;text-align:center">
-        <a href="https://www.stamp.gr"><img src="https://www.stamp.gr/images/stamp%20logo%20white.svg" alt="Stamp.gr - Σφραγίδες Online" style="height:40px" /></a>
+        <a href="https://www.envelove.gr"><img src="https://www.envelove.gr/images/logo-white.svg" alt="Envelove.gr - Προσκλητήρια Online" style="height:40px" /></a>
       </div>
       <div style="padding:20px">
         <h2 style="color:#333">Επιβεβαίωση Παραγγελίας</h2>
@@ -123,11 +123,11 @@ function confirmationHtml(paymentMethod: string) {
 
         <p style="color:#666;font-size:14px">
           Θα ενημερωθείτε με email για την πορεία της παραγγελίας σας.<br/>
-          Για οποιαδήποτε απορία: <a href="mailto:orders@stamp.gr">orders@stamp.gr</a> | 210 67 28 760
+          Για οποιαδήποτε απορία: <a href="mailto:info@envelove.gr">info@envelove.gr</a> | 210 67 28 760
         </p>
       </div>
       <div style="background:#f5f5f5;padding:15px;text-align:center;font-size:12px;color:#999">
-        &copy; ${new Date().getFullYear()} stamp.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
+        &copy; ${new Date().getFullYear()} envelove.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
       </div>
     </div>
   `;
@@ -141,7 +141,7 @@ function statusUpdateHtml(status: string, trackingNumber?: string) {
   return `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
       <div style="background:#00a0e3;padding:20px;text-align:center">
-        <a href="https://www.stamp.gr"><img src="https://www.stamp.gr/images/stamp%20logo%20white.svg" alt="Stamp.gr - Σφραγίδες Online" style="height:40px" /></a>
+        <a href="https://www.envelove.gr"><img src="https://www.envelove.gr/images/logo-white.svg" alt="Envelove.gr - Προσκλητήρια Online" style="height:40px" /></a>
       </div>
       <div style="padding:20px">
         <h2>Ενημέρωση Παραγγελίας</h2>
@@ -149,11 +149,11 @@ function statusUpdateHtml(status: string, trackingNumber?: string) {
         <p>Η παραγγελία σας <strong>${sample.orderNumber}</strong> ενημερώθηκε σε: <strong>${statusLabels[status] || status}</strong></p>
         ${trackingHtml}
         <p style="color:#666;font-size:14px">
-          Για οποιαδήποτε απορία: <a href="mailto:orders@stamp.gr">orders@stamp.gr</a> | 210 67 28 760
+          Για οποιαδήποτε απορία: <a href="mailto:info@envelove.gr">info@envelove.gr</a> | 210 67 28 760
         </p>
       </div>
       <div style="background:#f5f5f5;padding:15px;text-align:center;font-size:12px;color:#999">
-        &copy; ${new Date().getFullYear()} stamp.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
+        &copy; ${new Date().getFullYear()} envelove.gr - Καπετάν Χρονά 17, Νέο Ψυχικό 11525
       </div>
     </div>
   `;
@@ -170,7 +170,7 @@ export default function EmailPreviewPage() {
   switch (activeStage) {
     case "confirmation":
       html = confirmationHtml(paymentVariant);
-      subject = `Επιβεβαίωση Παραγγελίας ${sample.orderNumber} | stamp.gr`;
+      subject = `Επιβεβαίωση Παραγγελίας ${sample.orderNumber} | envelove.gr`;
       trigger =
         paymentVariant === "cod"
           ? "Αυτόματα μετά την υποβολή — status: processing"
@@ -180,17 +180,17 @@ export default function EmailPreviewPage() {
       break;
     case "processing":
       html = statusUpdateHtml("processing");
-      subject = `Ενημέρωση Παραγγελίας ${sample.orderNumber} | stamp.gr`;
+      subject = `Ενημέρωση Παραγγελίας ${sample.orderNumber} | envelove.gr`;
       trigger = "Αυτόματα μετά πληρωμή Viva/PayPal, ή χειροκίνητα (κατάθεση)";
       break;
     case "completed":
       html = statusUpdateHtml("completed", sample.trackingNumber);
-      subject = `Ενημέρωση Παραγγελίας ${sample.orderNumber} | stamp.gr`;
+      subject = `Ενημέρωση Παραγγελίας ${sample.orderNumber} | envelove.gr`;
       trigger = "Αυτόματα μετά δημιουργία αποστολής courier";
       break;
     case "cancelled":
       html = statusUpdateHtml("cancelled");
-      subject = `Ενημέρωση Παραγγελίας ${sample.orderNumber} | stamp.gr`;
+      subject = `Ενημέρωση Παραγγελίας ${sample.orderNumber} | envelove.gr`;
       trigger = "Χειροκίνητα από admin";
       break;
   }
