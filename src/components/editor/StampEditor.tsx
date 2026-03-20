@@ -86,18 +86,63 @@ export function InvitationEditor({ productName, productId, unitPrice, templateJs
     URL.revokeObjectURL(url);
   }, [canvasRef, productId]);
 
+  const [activeTab, setActiveTab] = useState<"text" | "graphics" | "qr">("text");
+
+  const tabs = [
+    { id: "text" as const, label: "Κείμενο", icon: "T" },
+    { id: "graphics" as const, label: "Γραφικά", icon: "🖼" },
+    { id: "qr" as const, label: "QR & Map", icon: "⬡" },
+  ];
+
   return (
     <>
     <div className="rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm">
+      {/* Tabs */}
+      <div className="flex border-b border-gray-200 bg-gray-50">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex-1 py-3 px-4 text-sm font-semibold transition-colors ${
+              activeTab === tab.id
+                ? "bg-white text-[#00cccc] border-b-2 border-[#00cccc]"
+                : "text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+            }`}
+          >
+            <span className="mr-1.5">{tab.icon}</span>
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       {/* 3-column layout */}
       <div className="flex">
-        {/* Left: Tools */}
+        {/* Left: Tools — content changes based on active tab */}
         <div className="w-56 shrink-0 bg-gray-50 border-r border-gray-200 p-3 overflow-auto max-h-[700px]">
-          <EditorToolbar
-            canvasRef={canvasRef}
-            activeObject={activeObject}
-            fontData={fontData}
-          />
+          {activeTab === "text" && (
+            <EditorToolbar
+              canvasRef={canvasRef}
+              activeObject={activeObject}
+              fontData={fontData}
+              tabMode="text"
+            />
+          )}
+          {activeTab === "graphics" && (
+            <EditorToolbar
+              canvasRef={canvasRef}
+              activeObject={activeObject}
+              fontData={fontData}
+              tabMode="graphics"
+            />
+          )}
+          {activeTab === "qr" && (
+            <EditorToolbar
+              canvasRef={canvasRef}
+              activeObject={activeObject}
+              fontData={fontData}
+              tabMode="qr"
+            />
+          )}
         </div>
 
         {/* Center: Canvas */}

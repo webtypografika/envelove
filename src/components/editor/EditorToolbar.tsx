@@ -23,6 +23,8 @@ interface EditorToolbarProps {
   previewColor?: string;
   /** Show "load from another model" — admin only */
   showTemplateImport?: boolean;
+  /** Which tab is active — controls which tools to show */
+  tabMode?: "text" | "graphics" | "qr";
 }
 
 export function EditorToolbar({
@@ -33,8 +35,12 @@ export function EditorToolbar({
   fontData,
   previewColor,
   showTemplateImport,
+  tabMode = "text",
 }: EditorToolbarProps) {
   const stampId = productId || "";
+  const showTextTab = tabMode === "text";
+  const showGraphicsTab = tabMode === "graphics";
+  const showQrTab = tabMode === "qr";
   const isText = activeObject?.type === "text" || activeObject?.type === "i-text";
   const isCurved = !!(activeObject as any)?._isCurvedText;
   // Show text formatting controls for both regular text and curved text
@@ -122,36 +128,39 @@ export function EditorToolbar({
         }}
       />
 
-      {/* Add objects */}
+      {/* ═══ TAB: Κείμενο ═══ */}
+      {showTextTab && (
       <div>
-        <h4 className="text-[10px] uppercase tracking-wider text-gray-400 mb-2 px-1">Προσθήκη</h4>
         <div className="space-y-1.5">
           <button
             onClick={() => canvasRef?.addTextLine()}
-            className="w-full bg-blue-600 text-white text-sm px-3 py-2 rounded-md hover:bg-blue-700 transition text-left"
+            className="w-full bg-[#00cccc] text-white text-sm px-3 py-2.5 rounded-md hover:bg-[#00b3b3] transition text-left font-medium"
           >
-            + Κείμενο
+            + Προσθήκη Κειμένου
           </button>
 
-          {isRound && (
-            <>
-              <button
-                onClick={() => canvasRef?.addCurvedText("", "top")}
-                className="w-full bg-white text-gray-700 border border-gray-200 text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition text-left"
-              >
-                + Κυκλικό πάνω
-              </button>
-              <button
-                onClick={() => canvasRef?.addCurvedText("", "bottom")}
-                className="w-full bg-white text-gray-700 border border-gray-200 text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition text-left"
-              >
-                + Κυκλικό κάτω
-              </button>
-            </>
-          )}
+          <button
+            onClick={() => canvasRef?.addCurvedText("", "top")}
+            className="w-full bg-white text-gray-700 border border-gray-200 text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition text-left"
+          >
+            + Κυκλικό κείμενο πάνω
+          </button>
+          <button
+            onClick={() => canvasRef?.addCurvedText("", "bottom")}
+            className="w-full bg-white text-gray-700 border border-gray-200 text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition text-left"
+          >
+            + Κυκλικό κείμενο κάτω
+          </button>
+        </div>
+      </div>
+      )}
 
-          <label className="w-full bg-white text-gray-700 border border-gray-200 text-sm px-3 py-2 rounded-md hover:bg-gray-100 cursor-pointer transition block text-left">
-            + Εικόνα
+      {/* ═══ TAB: Γραφικά ═══ */}
+      {showGraphicsTab && (
+      <div>
+        <div className="space-y-1.5">
+          <label className="w-full bg-[#00cccc] text-white text-sm px-3 py-2.5 rounded-md hover:bg-[#00b3b3] cursor-pointer transition block text-left font-medium">
+            + Ανέβασμα Εικόνας
             <input
               type="file"
               accept="image/png,image/jpeg,image/svg+xml"
@@ -164,8 +173,25 @@ export function EditorToolbar({
           </label>
 
           <button
-            onClick={() => setQrOpen(true)}
+            onClick={() => setTemplatesOpen(true)}
             className="w-full bg-white text-gray-700 border border-gray-200 text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition text-left flex items-center gap-2"
+          >
+            <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+            </svg>
+            + Έτοιμα Σχέδια
+          </button>
+        </div>
+      </div>
+      )}
+
+      {/* ═══ TAB: QR & Map ═══ */}
+      {showQrTab && (
+      <div>
+        <div className="space-y-1.5">
+          <button
+            onClick={() => setQrOpen(true)}
+            className="w-full bg-[#00cccc] text-white text-sm px-3 py-2.5 rounded-md hover:bg-[#00b3b3] transition text-left font-medium flex items-center gap-2"
           >
             <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
@@ -174,53 +200,12 @@ export function EditorToolbar({
             + QR Code
           </button>
 
-          <button
-            onClick={() => setTemplatesOpen(true)}
-            className="w-full bg-white text-gray-700 border border-gray-200 text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition text-left flex items-center gap-2"
-          >
-            <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
-            </svg>
-            + Έτοιμο σχέδιο
-          </button>
-
-          {/* Load template from another model — admin only */}
-          {showTemplateImport && templateList.filter((t) => t !== stampId).length > 0 && (
-            <div className="relative">
-              <button
-                onClick={() => setTemplateDropdownOpen(!templateDropdownOpen)}
-                disabled={loadingTemplate}
-                className="w-full bg-white text-gray-700 border border-gray-200 text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition text-left flex items-center gap-2 disabled:opacity-50"
-              >
-                <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m6.75 12-3-3m0 0-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                </svg>
-                {loadingTemplate ? "Φόρτωση..." : "Από άλλο μοντέλο"}
-              </button>
-              {templateDropdownOpen && (
-                <div className="absolute left-0 top-full mt-1 z-50 w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 max-h-48 overflow-y-auto">
-                  {templateList
-                    .filter((t) => t !== stampId)
-                    .map((t) => (
-                      <button
-                        key={t}
-                        className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700"
-                        onClick={async () => {
-                          setTemplateDropdownOpen(false);
-                          setLoadingTemplate(true);
-                          await canvasRef?.loadFromTemplate(t);
-                          setLoadingTemplate(false);
-                        }}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                </div>
-              )}
-            </div>
-          )}
+          <p className="text-xs text-gray-400 mt-3 px-1">
+            Google Maps integration — σύντομα διαθέσιμο
+          </p>
         </div>
       </div>
+      )}
 
       {/* Alignment */}
       <div className={`transition-opacity ${!hasSelection ? "opacity-30 pointer-events-none" : ""}`}>
