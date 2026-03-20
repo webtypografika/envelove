@@ -3,33 +3,24 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import type { FabricObject } from "fabric";
-import type { StampModel } from "@/types/stamp";
 import { StampCanvasComponent, type CanvasRef } from "./StampCanvas";
 import { EditorToolbar } from "./EditorToolbar";
 import { LayersPanel } from "./LayersPanel";
-import { AfmLookupPanel } from "./AfmLookupPanel";
 import { useCart } from "@/components/CartProvider";
 import { gtagEvent } from "@/lib/gtag";
-import { categorySlug } from "@/data/stamps";
 
-interface StampEditorProps {
-  stamp: StampModel;
-  previewColor: string;
-  bodyColor?: string;
-  metalColor?: "silver" | "gold";
-  withWood?: boolean;
+interface InvitationEditorProps {
+  productName: string;
+  productId: string;
+  unitPrice: number;
   templateJson?: string;
-  adminEditItemId?: string;
 }
 
-export function StampEditor({ stamp, previewColor, bodyColor, metalColor, withWood, templateJson, adminEditItemId }: StampEditorProps) {
+export function InvitationEditor({ productName, productId, unitPrice, templateJson }: InvitationEditorProps) {
   const [canvasRef, setCanvasRef] = useState<CanvasRef | null>(null);
   const [activeObject, setActiveObject] = useState<FabricObject | null>(null);
   const [, setRefreshKey] = useState(0);
   const [adding, setAdding] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [designService, setDesignService] = useState(false);
   const [cartModal, setCartModal] = useState<{ designSvg: string; printSvg: string } | null>(null);
   const [fontData, setFontData] = useState<{ name: string; minFontPt: number; maxStretchPct: number }[]>([]);
   const [fontsReady, setFontsReady] = useState(false);
@@ -77,11 +68,11 @@ export function StampEditor({ stamp, previewColor, bodyColor, metalColor, withWo
     if (obj && !editorStarted.current) {
       editorStarted.current = true;
       gtagEvent("editor_start", {
-        stamp_model: stamp.id,
-        stamp_category: stamp.category,
+        product_id: productId,
+        product_name: productName,
       });
     }
-  }, [stamp.id, stamp.category]);
+  }, [productId, productName]);
 
   const handleDownloadSvg = useCallback(async () => {
     if (!canvasRef) return;
@@ -90,18 +81,13 @@ export function StampEditor({ stamp, previewColor, bodyColor, metalColor, withWo
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${stamp.slug}-print.svg`;
+    a.download = `${productId}-print.svg`;
     a.click();
     URL.revokeObjectURL(url);
-  }, [canvasRef, stamp.slug]);
+  }, [canvasRef, productId]);
 
   return (
     <>
-    {/* AFM Lookup — above editor, right-aligned */}
-    <div className="mb-2">
-      <AfmLookupPanel canvasRef={canvasRef} maxLines={stamp.maxLines} />
-    </div>
-
     <div className="rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm">
       {/* 3-column layout */}
       <div className="flex">
@@ -110,36 +96,14 @@ export function StampEditor({ stamp, previewColor, bodyColor, metalColor, withWo
           <EditorToolbar
             canvasRef={canvasRef}
             activeObject={activeObject}
-            stampId={stamp.id}
-            isRound={stamp.shape === "round"}
-            maxLines={stamp.maxLines}
             fontData={fontData}
-            previewColor={previewColor}
           />
         </div>
 
         {/* Center: Canvas */}
         <div className="flex-1 min-w-0 p-4 bg-gray-100 flex flex-col items-center justify-center min-h-[400px]">
-          {stamp.designServicePrice != null && stamp.designServicePrice > 0 && (
-            <label className="flex items-center gap-2 mb-3 cursor-pointer select-none bg-white border border-gray-200 rounded-lg px-4 py-2 shadow-sm hover:border-blue-300 transition">
-              <input
-                type="checkbox"
-                checked={designService}
-                onChange={(e) => setDesignService(e.target.checked)}
-                className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-              />
-              <span className="text-sm text-gray-700">
-                Να τη σχεδιάσουμε εμείς{" "}
-                <span className="font-medium text-blue-600">(+{stamp.designServicePrice.toFixed(2).replace(".", ",")}€)</span>
-              </span>
-            </label>
-          )}
           {fontsReady ? (
             <StampCanvasComponent
-              stamp={stamp}
-              previewColor={previewColor}
-              metalColor={metalColor}
-              withWood={withWood}
               templateJson={templateJson}
               fontConstraints={fontData}
               onReady={handleReady}
@@ -203,75 +167,32 @@ export function StampEditor({ stamp, previewColor, bodyColor, metalColor, withWo
 
         {/* Center: Add to cart / Save changes */}
         <div className="flex-1 p-2 bg-gray-100 flex items-center justify-center">
-          {adminEditItemId ? (
-            <button
-              disabled={saving}
-              onClick={async () => {
-                if (!canvasRef) return;
-                setSaving(true);
-                setSaved(false);
-                try {
-                  const designSvg = canvasRef.exportPrintSvg();
-                  const printSvg = await canvasRef.exportPrintSvgOutlined();
-                  const canvasJson = canvasRef.exportCanvasJson();
-                  const res = await fetch(`/api/admin/orders/items/${adminEditItemId}`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ designSvg, printSvg, canvasJson }),
-                  });
-                  if (!res.ok) throw new Error("Save failed");
-                  setSaved(true);
-                } catch {
-                  alert("Αποτυχία αποθήκευσης");
-                } finally {
-                  setSaving(false);
-                }
-              }}
-              className={`font-semibold py-2.5 px-8 rounded-lg transition disabled:opacity-50 ${
-                saved
-                  ? "bg-green-100 text-green-700 border border-green-300"
-                  : "bg-green-600 text-white hover:bg-green-700"
-              }`}
-            >
-              {saving ? "Αποθήκευση..." : saved ? "Αποθηκεύτηκε!" : "Αποθήκευση Αλλαγών"}
-            </button>
-          ) : (
-            <button
-              disabled={adding}
-              onClick={async () => {
-                if (!canvasRef) return;
-                setAdding(true);
-                try {
-                  const designSvg = canvasRef.exportPrintSvg();
-                  const printSvg = await canvasRef.exportPrintSvgOutlined();
-                  const canvasJson = canvasRef.exportCanvasJson();
-                  const isSign = stamp.category === "signs";
-                  const designFee = designService && stamp.designServicePrice ? stamp.designServicePrice : 0;
-                  const price = (isSign && withWood ? stamp.price + 35 : stamp.price) + designFee;
-                  await addItem({
-                    stampModelId: stamp.id,
-                    designSvg,
-                    printSvg,
-                    canvasJson,
-                    inkColor: isSign ? undefined : previewColor,
-                    bodyColor: isSign ? undefined : bodyColor,
-                    metalColor: isSign ? metalColor : undefined,
-                    withWood: isSign ? withWood : undefined,
-                    designService,
-                    unitPrice: price,
-                  });
-                  setCartModal({ designSvg, printSvg });
-                } catch {
-                  setCartModal(null);
-                } finally {
-                  setAdding(false);
-                }
-              }}
-              className="bg-blue-600 text-white font-semibold py-2.5 px-8 rounded-lg hover:bg-blue-700 transition disabled:opacity-50"
-            >
-              {adding ? "Προσθήκη..." : "Προσθήκη στο Καλάθι"}
-            </button>
-          )}
+          <button
+            disabled={adding}
+            onClick={async () => {
+              if (!canvasRef) return;
+              setAdding(true);
+              try {
+                const designSvg = canvasRef.exportPrintSvg();
+                const printSvg = await canvasRef.exportPrintSvgOutlined();
+                const canvasJson = canvasRef.exportCanvasJson();
+                await addItem({
+                  productId,
+                  canvasJson,
+                  designSvg,
+                  unitPrice,
+                });
+                setCartModal({ designSvg, printSvg });
+              } catch {
+                setCartModal(null);
+              } finally {
+                setAdding(false);
+              }
+            }}
+            className="bg-[#00cccc] text-white font-semibold py-2.5 px-8 rounded-lg hover:bg-[#00b3b3] transition disabled:opacity-50"
+          >
+            {adding ? "Προσθήκη..." : "Προσθήκη στο Καλάθι"}
+          </button>
         </div>
 
         {/* Right: Print & Download */}
@@ -371,18 +292,15 @@ export function StampEditor({ stamp, previewColor, bodyColor, metalColor, withWo
               Εκτύπωση
             </button>
             <button
-              onClick={async () => {
-                const { jsPDF } = await import("jspdf");
-                await import("svg2pdf.js");
-                const parser = new DOMParser();
-                const svgDoc = parser.parseFromString(cartModal.printSvg, "image/svg+xml");
-                const svgEl = svgDoc.documentElement;
-                const vb = svgEl.getAttribute("viewBox")?.split(/[\s,]+/).map(Number);
-                const w = parseFloat(svgEl.getAttribute("width") || "") || vb?.[2] || 200;
-                const h = parseFloat(svgEl.getAttribute("height") || "") || vb?.[3] || 200;
-                const pdf = new jsPDF({ orientation: w > h ? "landscape" : "portrait", unit: "px", format: [w, h] });
-                await pdf.svg(svgEl, { x: 0, y: 0, width: w, height: h });
-                pdf.save(`${stamp.slug}-design.pdf`);
+              onClick={() => {
+                // Download SVG as file
+                const blob = new Blob([cartModal.printSvg], { type: "image/svg+xml" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `${productId}-design.svg`;
+                a.click();
+                URL.revokeObjectURL(url);
               }}
               className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md px-3 py-1.5 transition"
             >
@@ -396,14 +314,14 @@ export function StampEditor({ stamp, previewColor, bodyColor, metalColor, withWo
           {/* Navigation buttons */}
           <div className="flex gap-3 px-5 pb-5 pt-2">
             <button
-              onClick={() => { setCartModal(null); router.push(`/sfragides/${categorySlug[stamp.category]}`); }}
+              onClick={() => { setCartModal(null); router.push("/prosklitria"); }}
               className="flex-1 py-2.5 px-4 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition text-sm"
             >
               Συνέχεια Αγορών
             </button>
             <button
               onClick={() => { setCartModal(null); router.push("/cart"); }}
-              className="flex-1 py-2.5 px-4 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition text-sm flex items-center justify-center gap-1"
+              className="flex-1 py-2.5 px-4 rounded-lg bg-[#00cccc] text-white font-medium hover:bg-[#00b3b3] transition text-sm flex items-center justify-center gap-1"
             >
               Μετάβαση στο Καλάθι
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

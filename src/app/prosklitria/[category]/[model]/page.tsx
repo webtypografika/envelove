@@ -171,7 +171,7 @@ export default async function ProductPage({
         <p className="text-gray-500 mb-8">
           Προσθέστε κείμενο, επιλέξτε γραμματοσειρά και χρώματα. Αυτό που βλέπετε είναι αυτό που θα εκτυπωθεί.
         </p>
-        <EditorSection productName={product.name} />
+        <EditorSection productName={product.name} productId={product.id} unitPrice={product.price} />
       </section>
 
       {/* Related products */}

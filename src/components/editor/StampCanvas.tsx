@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Canvas, FabricObject, FabricText, IText, FabricImage, Rect, Circle, Point, Group, loadSVGFromString } from "fabric";
-import type { StampModel } from "@/types/stamp";
+import { Canvas, FabricObject, FabricText, IText, FabricImage, Rect, Point, Group, loadSVGFromString } from "fabric";
+
 import { CANVAS_PADDING, createPtConverters, MIN_FONT_PT } from "@/types/editor";
-import { convertSvgTextToOutlines, preloadFonts } from "@/lib/text-to-outlines";
+// Stubs — text-to-outlines not needed for invitations
+const convertSvgTextToOutlines = async (svg: string) => svg;
+const preloadFonts = async () => {};
 
 export interface CanvasRef {
   canvas: Canvas | null;
@@ -153,10 +155,9 @@ function buildCurvedTextGroup(
 }
 
 interface StampCanvasProps {
-  stamp: StampModel;
-  previewColor: string;
-  metalColor?: "silver" | "gold";
-  withWood?: boolean;
+  widthPx?: number;
+  heightPx?: number;
+  previewColor?: string;
   /** Fabric.js JSON to load as initial template */
   templateJson?: string;
   /** Per-font constraints from fonts.json */
@@ -166,10 +167,9 @@ interface StampCanvasProps {
 }
 
 export function StampCanvasComponent({
-  stamp,
+  widthPx = 500,
+  heightPx = 700,
   previewColor,
-  metalColor,
-  withWood,
   templateJson,
   fontConstraints,
   onReady,
@@ -202,28 +202,23 @@ export function StampCanvasComponent({
   // Measure container and calculate dimensions
   const measure = useCallback(() => {
     if (!containerRef.current) return;
-    const containerWidth = containerRef.current.clientWidth;
     const padding = CANVAS_PADDING;
-    const isSign = stamp.category === "signs";
-    // Scale to fit width — round stamps are visually larger so use a smaller factor
-    const scaleFactor = stamp.shape === "round" ? 0.55 : isSign ? 0.85 : 0.70;
-    const pxPerMm = (containerWidth * scaleFactor - padding * 2) / stamp.widthMm;
-    const printW = stamp.widthMm * pxPerMm;
-    const printH = stamp.heightMm * pxPerMm;
-    // Extra margin for signs to fit wood texture
-    const margin = isSign ? padding * 3 : padding;
-    const stageWidth = Math.round(printW + margin * 2);
-    const stageHeight = Math.round(printH + margin * 2);
+    const printW = widthPx;
+    const printH = heightPx;
+    // pxPerMm: approximate conversion (assume 96 DPI ≈ 3.78 px/mm)
+    const pxPerMm = 3.78;
+    const stageWidth = Math.round(printW + padding * 2);
+    const stageHeight = Math.round(printH + padding * 2);
     setDims({
       pxPerMm,
       printW,
       printH,
       stageWidth,
       stageHeight,
-      printX: margin,
-      printY: margin,
+      printX: padding,
+      printY: padding,
     });
-  }, [stamp.widthMm, stamp.heightMm, stamp.category, stamp.shape]);
+  }, [widthPx, heightPx]);
 
   const saveState = useCallback(() => {
     const canvas = fabricRef.current;
@@ -262,7 +257,6 @@ export function StampCanvasComponent({
 
     const { pxPerMm, printW, printH, stageWidth, stageHeight, printX, printY } = dims;
     const { ptToPx, minFontPx } = createPtConverters(pxPerMm);
-    const isSign = stamp.category === "signs";
 
     const canvas = new Canvas(canvasEl, {
       width: stageWidth,
@@ -275,127 +269,45 @@ export function StampCanvasComponent({
     fabricRef.current = canvas;
 
     const setupCanvas = async () => {
-    // Draw printing box outline
-    if (stamp.shape === "round") {
-      const radius = printW / 2;
-      const circle = new Circle({
-        left: printX + radius,
-        top: printY + radius,
-        originX: "center",
-        originY: "center",
-        radius,
-        fill: "#ffffff",
-        stroke: "#d1d5db",
-        strokeWidth: 1,
-        strokeDashArray: [6, 3],
-        selectable: false,
-        evented: false,
-      });
-      canvas.add(circle);
-      // @ts-expect-error - custom property
-      circle._isPrintingBox = true;
-    } else if (!isSign) {
-      const rect = new Rect({
-        left: printX + printW / 2,
-        top: printY + printH / 2,
-        originX: "center",
-        originY: "center",
-        width: printW,
-        height: printH,
-        fill: "#ffffff",
-        stroke: "#d1d5db",
-        strokeWidth: 1,
-        strokeDashArray: [6, 3],
-        rx: 2,
-        ry: 2,
-        selectable: false,
-        evented: false,
-      });
-      canvas.add(rect);
-      // @ts-expect-error - custom property
-      rect._isPrintingBox = true;
-    }
+    // Draw printing box outline (rectangular for invitations)
+    const rect = new Rect({
+      left: printX + printW / 2,
+      top: printY + printH / 2,
+      originX: "center",
+      originY: "center",
+      width: printW,
+      height: printH,
+      fill: "#ffffff",
+      stroke: "#d1d5db",
+      strokeWidth: 1,
+      strokeDashArray: [6, 3],
+      rx: 2,
+      ry: 2,
+      selectable: false,
+      evented: false,
+    });
+    canvas.add(rect);
+    // @ts-expect-error - custom property
+    rect._isPrintingBox = true;
 
-    // For signs: load wood (if selected) then metal texture
-    if (isSign) {
-      // Wood base — behind metal, slightly larger
-      if (withWood) {
-        try {
-          const woodImg = await FabricImage.fromURL("/images/stamps/wood-base-2-3.png");
-          const woodPad = 4;
-          const woodOffsetX = 19; // offset right to compensate shadow
-          const woodOffsetY = 18; // offset down to compensate shadow
-          woodImg.set({
-            left: printX + printW / 2 + woodOffsetX,
-            top: printY + printH / 2 + woodOffsetY,
-            originX: "center",
-            originY: "center",
-            scaleX: (printW * 1.15) / (woodImg.width || 1),
-            scaleY: (printH * 1.20) / (woodImg.height || 1),
-            selectable: false,
-            evented: false,
-          });
-          // @ts-expect-error - custom property
-          woodImg._isBackground = true;
-          // @ts-expect-error - custom property
-          woodImg._isPrintingBox = true;
-          canvas.add(woodImg);
-        } catch { /* ignore */ }
-      }
-
-      // Metal plate
-      const metalSrc = metalColor === "gold"
-        ? "/images/stamps/gold_plastic-1.png"
-        : "/images/stamps/silver_plastic-1.png";
-      try {
-        const metalImg = await FabricImage.fromURL(metalSrc);
-        metalImg.set({
-          left: printX + printW / 2,
-          top: printY + printH / 2,
-          originX: "center",
-          originY: "center",
-          scaleX: printW / (metalImg.width || 1),
-          scaleY: printH / (metalImg.height || 1),
-          selectable: false,
-          evented: false,
-        });
-        // @ts-expect-error - custom property
-        metalImg._isBackground = true;
-        // @ts-expect-error - custom property
-        metalImg._isPrintingBox = true;
-        canvas.add(metalImg);
-      } catch { /* ignore */ }
-
-
-    }
-
-    // Clip path for content objects — clips rendering to the print area
-    const printClip = stamp.shape === "round"
-      ? new Circle({
-          left: printX + printW / 2,
-          top: printY + printH / 2,
-          radius: printW / 2,
-          originX: "center",
-          originY: "center",
-          absolutePositioned: true,
-        })
-      : new Rect({
-          left: printX + printW / 2,
-          top: printY + printH / 2,
-          originX: "center",
-          originY: "center",
-          width: printW,
-          height: printH,
-          absolutePositioned: true,
-        });
+    // Clip path for content objects — clips rendering to the print area (rectangular)
+    const printClip = new Rect({
+      left: printX + printW / 2,
+      top: printY + printH / 2,
+      originX: "center",
+      originY: "center",
+      width: printW,
+      height: printH,
+      absolutePositioned: true,
+    });
     clipRef.current = printClip;
 
     // Helper: restore custom properties after loading from JSON.
     // Uses object TYPE to reliably distinguish backgrounds from content:
     // - Groups (SVG designs, curved text) and Text objects are ALWAYS content
-    // - Rect/Circle/Image at expected positions are backgrounds
+    // - Rect/Image at expected positions are backgrounds
     const restoreAfterLoad = () => {
-      const expectedBgCount = isSign ? (withWood ? 2 : 1) : 1;
+      const expectedBgCount = 1;
 
       canvas.getObjects().forEach((obj, idx) => {
         // Groups and text are ALWAYS user content, never backgrounds
@@ -566,166 +478,16 @@ export function StampCanvasComponent({
           }
         }
 
-        if (isSign) {
-          // Signs: loadFromJSON replaced our correct backgrounds with old ones.
-          // Strategy: detect original dims, remove old backgrounds, add fresh ones,
-          // then rescale content.
-
-          const loadedObjects = [...canvas.getObjects()];
-
-          // Find original print dims from the template's metal plate
-          // (the background image closest to the print area size, not the oversized wood)
-          let origW = printW, origH = printH;
-          let origCx = printX + printW / 2, origCy = printY + printH / 2;
-          let foundRef = false;
-          for (const obj of loadedObjects) {
-            const isBg = (obj as any)._isBackground || (obj as any)._isPrintingBox;
-            if (!isBg) continue;
-            if (obj.type === "image") {
-              const dw = (obj.width ?? 0) * (obj.scaleX ?? 1);
-              const dh = (obj.height ?? 0) * (obj.scaleY ?? 1);
-              // Metal plate = closest to print area (not oversized like wood)
-              if (!foundRef || dw < origW) {
-                origW = dw;
-                origH = dh;
-                origCx = obj.left ?? 0;
-                origCy = obj.top ?? 0;
-                foundRef = true;
-              }
-            } else if (obj.type === "rect") {
-              origW = (obj as Rect).width ?? printW;
-              origH = (obj as Rect).height ?? printH;
-              origCx = obj.left ?? 0;
-              origCy = obj.top ?? 0;
-              foundRef = true;
-            }
-          }
-
-          // Remove ALL background/printing-box objects from loaded template
-          // Also remove non-text, non-group objects at index 0-2 as fallback
-          // (in case _isBackground wasn't preserved)
-          const contentObjects: FabricObject[] = [];
-          for (let i = 0; i < loadedObjects.length; i++) {
-            const obj = loadedObjects[i];
-            const isBg = (obj as any)._isBackground || (obj as any)._isPrintingBox;
-            const isContent = (obj instanceof FabricText) || obj.type === "group";
-            if (isBg || (!isContent && i < 3)) {
-              canvas.remove(obj);
-            } else {
-              contentObjects.push(obj);
-            }
-          }
-
-          // Re-add fresh backgrounds at correct dimensions
-          if (withWood) {
-            try {
-              const woodImg = await FabricImage.fromURL("/images/stamps/wood-base-2-3.png");
-              woodImg.set({
-                left: printX + printW / 2 + 19,
-                top: printY + printH / 2 + 18,
-                originX: "center",
-                originY: "center",
-                scaleX: (printW * 1.15) / (woodImg.width || 1),
-                scaleY: (printH * 1.20) / (woodImg.height || 1),
-                selectable: false,
-                evented: false,
-              });
-              // @ts-expect-error - custom property
-              woodImg._isBackground = true;
-              // @ts-expect-error - custom property
-              woodImg._isPrintingBox = true;
-              canvas.add(woodImg);
-              canvas.sendObjectToBack(woodImg);
-            } catch { /* ignore */ }
-          }
-
-          const metalSrc = metalColor === "gold"
-            ? "/images/stamps/gold_plastic-1.png"
-            : "/images/stamps/silver_plastic-1.png";
-          try {
-            const metalImg = await FabricImage.fromURL(metalSrc);
-            metalImg.set({
-              left: printX + printW / 2,
-              top: printY + printH / 2,
-              originX: "center",
-              originY: "center",
-              scaleX: printW / (metalImg.width || 1),
-              scaleY: printH / (metalImg.height || 1),
-              selectable: false,
-              evented: false,
-            });
-            // @ts-expect-error - custom property
-            metalImg._isBackground = true;
-            // @ts-expect-error - custom property
-            metalImg._isPrintingBox = true;
-            canvas.add(metalImg);
-            // Metal should be behind content but in front of wood
-            const objs = canvas.getObjects();
-            const metalIdx = objs.indexOf(metalImg);
-            const woodCount = withWood ? 1 : 0;
-            if (metalIdx > woodCount) {
-              for (let i = metalIdx; i > woodCount; i--) {
-                canvas.sendObjectBackwards(metalImg);
-              }
-            }
-          } catch { /* ignore */ }
-
-          // Rescale content objects if dimensions changed
-          const origX = origCx - origW / 2;
-          const origY = origCy - origH / 2;
-          const needsScale = foundRef && (Math.abs(origW - printW) > 2 || Math.abs(origH - printH) > 2);
-
-          if (needsScale) {
-            const sx = printW / origW;
-            const sy = printH / origH;
-            for (const obj of contentObjects) {
-              const relX = ((obj.left ?? 0) - origX) / origW;
-              const relY = ((obj.top ?? 0) - origY) / origH;
-              obj.set({
-                left: printX + relX * printW,
-                top: printY + relY * printH,
-              });
-              if (obj instanceof FabricText) {
-                obj.set({ fontSize: Math.round((obj.fontSize ?? 16) * Math.min(sx, sy)) });
-                obj.initDimensions();
-                obj.setCoords();
-              } else {
-                obj.set({
-                  scaleX: (obj.scaleX ?? 1) * sx,
-                  scaleY: (obj.scaleY ?? 1) * sy,
-                });
-              }
-            }
-          }
-
-          // Apply clip paths to content
-          for (const obj of contentObjects) {
-            if (clipRef.current) obj.clipPath = clipRef.current;
-            obj.setCoords();
-          }
-
-          restoreAfterLoad();
-          templateLoaded = true;
-
-        } else {
-          // Stamps (non-signs): original rescaling logic
+        {
+          // Rescaling logic for loaded templates
           const loadedObjects = canvas.getObjects();
           const loadedBox = loadedObjects[0];
 
           if (loadedBox) {
-            let origW: number, origH: number, origCx: number, origCy: number;
-            if (loadedBox.type === "circle") {
-              const r = (loadedBox as Circle).radius ?? printW / 2;
-              origW = r * 2;
-              origH = r * 2;
-              origCx = loadedBox.left ?? 0;
-              origCy = loadedBox.top ?? 0;
-            } else {
-              origW = (loadedBox as Rect).width ?? printW;
-              origH = (loadedBox as Rect).height ?? printH;
-              origCx = loadedBox.left ?? 0;
-              origCy = loadedBox.top ?? 0;
-            }
+            const origW = (loadedBox as Rect).width ?? printW;
+            const origH = (loadedBox as Rect).height ?? printH;
+            const origCx = loadedBox.left ?? 0;
+            const origCy = loadedBox.top ?? 0;
             const origX = origCx - origW / 2;
             const origY = origCy - origH / 2;
 
@@ -757,28 +519,16 @@ export function StampCanvasComponent({
             }
 
             // Reset the printing box to exact current dimensions
-            if (stamp.shape === "round") {
-              loadedBox.set({
-                left: printX + printW / 2,
-                top: printY + printH / 2,
-                originX: "center",
-                originY: "center",
-                radius: printW / 2,
-                fill: "#ffffff",
-                stroke: "#d1d5db",
-              });
-            } else {
-              loadedBox.set({
-                left: printX + printW / 2,
-                top: printY + printH / 2,
-                originX: "center",
-                originY: "center",
-                width: printW,
-                height: printH,
-                fill: "#ffffff",
-                stroke: "#d1d5db",
-              });
-            }
+            loadedBox.set({
+              left: printX + printW / 2,
+              top: printY + printH / 2,
+              originX: "center",
+              originY: "center",
+              width: printW,
+              height: printH,
+              fill: "#ffffff",
+              stroke: "#d1d5db",
+            });
           }
 
           restoreAfterLoad();
@@ -795,10 +545,10 @@ export function StampCanvasComponent({
       await document.fonts.load(`bold 16px "${defaultFontName}"`);
       await document.fonts.ready;
 
-      // Default text lines
-      const lineHeight = printH / (stamp.maxLines + 1);
-      const defaultTexts = ["ΕΠΩΝΥΜΙΑ", "ΔΙΕΥΘΥΝΣΗ", "ΤΗΛ: 210 1234567", "ΑΦΜ: 123456789", "EMAIL"];
-      const defaultLines = Math.min(defaultTexts.length, stamp.maxLines);
+      // Default text lines for invitations
+      const defaultTexts = ["Ονοματεπώνυμο", "Ημερομηνία", "Τοποθεσία"];
+      const defaultLines = defaultTexts.length;
+      const lineHeight = printH / (defaultLines + 1);
       const defaultFontPx = Math.max(minFontPx, Math.min(Math.round(lineHeight * 0.55), ptToPx(14)));
       const boldFontPx = Math.max(minFontPx, Math.min(Math.round(lineHeight * 0.65), ptToPx(16)));
 
@@ -832,8 +582,6 @@ export function StampCanvasComponent({
 
     canvas.renderAll();
 
-    // Signs use a larger scaleFactor (0.85) so no default zoom needed
-
     // Save initial state
     const initialJson = JSON.stringify((canvas as any).toJSON(CUSTOM_PROPS));
     historyRef.current = [initialJson];
@@ -853,7 +601,7 @@ export function StampCanvasComponent({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dims, saveState, metalColor, withWood, templateJson]);
+  }, [dims, saveState, templateJson]);
 
   // Update text & SVG design colors when preview color changes
   useEffect(() => {
@@ -896,8 +644,7 @@ export function StampCanvasComponent({
     const converters = createPtConverters(pxPerMm);
 
     /** Re-apply custom properties after loading from JSON (undo/redo/reset) */
-    const isSign = stamp.category === "signs";
-    const expectedBgCount = isSign ? (withWood ? 2 : 1) : 1;
+    const expectedBgCount = 1;
     const restoreCustomProps = () => {
       canvas.getObjects().forEach((obj, idx) => {
         // Groups and text are ALWAYS user content, never backgrounds
@@ -942,7 +689,7 @@ export function StampCanvasComponent({
       const fontFamily = p._curvedFontFamily || fontConstraints?.[0]?.name || "Arial";
       const fontWeight = p._curvedFontWeight || "bold";
       const charSpacing = p._curvedCharSpacing || 0;
-      const fill = previewColor;
+      const fill = previewColor || "#555555";
 
       // Preserve position & scale
       const { left, top, scaleX, scaleY, angle: objAngle } = obj;
@@ -1025,8 +772,8 @@ export function StampCanvasComponent({
             width: printW + padPx * 2,
             height: printH + padPx * 2,
           },
-          width: `${stamp.widthMm + paddingMm * 2}mm`,
-          height: `${stamp.heightMm + paddingMm * 2}mm`,
+          width: `${Math.round(printW / pxPerMm) + paddingMm * 2}mm`,
+          height: `${Math.round(printH / pxPerMm) + paddingMm * 2}mm`,
         });
 
         // Restore content object props
@@ -1077,16 +824,12 @@ export function StampCanvasComponent({
           if (obj._isCurvedText) return false;
           return true;
         });
-        // maxLines limit for stamps (not signs — signs have unlimited lines)
-        const isSign = stamp.category === "signs";
-        if (!isSign && stamp.shape === "rectangle" && existingLines.length >= stamp.maxLines) return;
-
-        const lineHeight = printH / (stamp.maxLines + 1);
+        const lineHeight = printH / (existingLines.length + 2);
         const yPos = printY + lineHeight * (existingLines.length + 1);
 
         const firstFont = fontConstraints?.[0];
         const defaultFontName = firstFont?.name || "Arial";
-        const itext = new IText(text || "Νέα γραμμή", {
+        const itext = new IText(text || "Νέο κείμενο", {
           left: printX + printW / 2,
           top: yPos,
           originX: "center",
@@ -1114,7 +857,7 @@ export function StampCanvasComponent({
         const fontSize = converters.ptToPx(10);
         const defaultFontName = fontConstraints?.[0]?.name || "Arial";
 
-        const group = buildCurvedTextGroup(inputText, radius, position, fontSize, defaultFontName, "bold", previewColor);
+        const group = buildCurvedTextGroup(inputText, radius, position, fontSize, defaultFontName, "bold", previewColor || "#555555");
         (group as any)._isCurvedText = true;
         (group as any)._curvedTextValue = inputText;
         (group as any)._curvePosition = position;
@@ -1432,127 +1175,15 @@ export function StampCanvasComponent({
             }
           }
 
-          if (isSign) {
-            // Signs: same approach as setupCanvas — remove old backgrounds, add fresh ones
-            const loadedObjects = [...canvas.getObjects()];
-            let origW = printW, origH = printH;
-            let origCx = printX + printW / 2, origCy = printY + printH / 2;
-            let foundRef = false;
-            for (const obj of loadedObjects) {
-              const isBg = (obj as any)._isBackground || (obj as any)._isPrintingBox;
-              if (!isBg) continue;
-              if (obj.type === "image") {
-                const dw = (obj.width ?? 0) * (obj.scaleX ?? 1);
-                const dh = (obj.height ?? 0) * (obj.scaleY ?? 1);
-                if (!foundRef || dw < origW) {
-                  origW = dw; origH = dh;
-                  origCx = obj.left ?? 0; origCy = obj.top ?? 0;
-                  foundRef = true;
-                }
-              } else if (obj.type === "rect") {
-                origW = (obj as Rect).width ?? printW;
-                origH = (obj as Rect).height ?? printH;
-                origCx = obj.left ?? 0; origCy = obj.top ?? 0;
-                foundRef = true;
-              }
-            }
-
-            const contentObjects: FabricObject[] = [];
-            for (let i = 0; i < loadedObjects.length; i++) {
-              const obj = loadedObjects[i];
-              const isBg = (obj as any)._isBackground || (obj as any)._isPrintingBox;
-              const isContent = (obj instanceof FabricText) || obj.type === "group";
-              if (isBg || (!isContent && i < 3)) {
-                canvas.remove(obj);
-              } else {
-                contentObjects.push(obj);
-              }
-            }
-
-            // Re-add fresh backgrounds
-            if (withWood) {
-              try {
-                const woodImg = await FabricImage.fromURL("/images/stamps/wood-base-2-3.png");
-                woodImg.set({
-                  left: printX + printW / 2 + 19, top: printY + printH / 2 + 18,
-                  originX: "center", originY: "center",
-                  scaleX: (printW * 1.15) / (woodImg.width || 1),
-                  scaleY: (printH * 1.20) / (woodImg.height || 1),
-                  selectable: false, evented: false,
-                });
-                // @ts-expect-error - custom property
-                woodImg._isBackground = true;
-                // @ts-expect-error - custom property
-                woodImg._isPrintingBox = true;
-                canvas.add(woodImg);
-                canvas.sendObjectToBack(woodImg);
-              } catch { /* ignore */ }
-            }
-            const metalSrc2 = metalColor === "gold"
-              ? "/images/stamps/gold_plastic-1.png"
-              : "/images/stamps/silver_plastic-1.png";
-            try {
-              const metalImg = await FabricImage.fromURL(metalSrc2);
-              metalImg.set({
-                left: printX + printW / 2, top: printY + printH / 2,
-                originX: "center", originY: "center",
-                scaleX: printW / (metalImg.width || 1),
-                scaleY: printH / (metalImg.height || 1),
-                selectable: false, evented: false,
-              });
-              // @ts-expect-error - custom property
-              metalImg._isBackground = true;
-              // @ts-expect-error - custom property
-              metalImg._isPrintingBox = true;
-              canvas.add(metalImg);
-              const objs = canvas.getObjects();
-              const mIdx = objs.indexOf(metalImg);
-              const wCount = withWood ? 1 : 0;
-              if (mIdx > wCount) {
-                for (let j = mIdx; j > wCount; j--) canvas.sendObjectBackwards(metalImg);
-              }
-            } catch { /* ignore */ }
-
-            // Rescale content
-            const origX = origCx - origW / 2;
-            const origY = origCy - origH / 2;
-            const needsScale = foundRef && (Math.abs(origW - printW) > 2 || Math.abs(origH - printH) > 2);
-            if (needsScale) {
-              const sx = printW / origW;
-              const sy = printH / origH;
-              for (const obj of contentObjects) {
-                const relX = ((obj.left ?? 0) - origX) / origW;
-                const relY = ((obj.top ?? 0) - origY) / origH;
-                obj.set({ left: printX + relX * printW, top: printY + relY * printH });
-                if (obj instanceof FabricText) {
-                  obj.set({ fontSize: Math.round((obj.fontSize ?? 16) * Math.min(sx, sy)) });
-                  obj.initDimensions(); obj.setCoords();
-                } else {
-                  obj.set({ scaleX: (obj.scaleX ?? 1) * sx, scaleY: (obj.scaleY ?? 1) * sy });
-                }
-              }
-            }
-
-            for (const obj of contentObjects) {
-              if (clipRef.current) obj.clipPath = clipRef.current;
-              obj.setCoords();
-            }
-            restoreCustomProps();
-          } else {
-            // Stamps: original rescaling
+          {
+            // Rescaling logic for loaded templates (rectangular)
             const loadedObjects = canvas.getObjects();
             const loadedBox = loadedObjects[0];
             if (loadedBox) {
-              let origW: number, origH: number, origCx: number, origCy: number;
-              if (loadedBox.type === "circle") {
-                const r = (loadedBox as Circle).radius ?? printW / 2;
-                origW = r * 2; origH = r * 2;
-                origCx = loadedBox.left ?? 0; origCy = loadedBox.top ?? 0;
-              } else {
-                origW = (loadedBox as Rect).width ?? printW;
-                origH = (loadedBox as Rect).height ?? printH;
-                origCx = loadedBox.left ?? 0; origCy = loadedBox.top ?? 0;
-              }
+              const origW = (loadedBox as Rect).width ?? printW;
+              const origH = (loadedBox as Rect).height ?? printH;
+              const origCx = loadedBox.left ?? 0;
+              const origCy = loadedBox.top ?? 0;
               const origX = origCx - origW / 2;
               const origY = origCy - origH / 2;
               const needsScale = Math.abs(origW - printW) > 2 || Math.abs(origH - printH) > 2;
@@ -1571,19 +1202,11 @@ export function StampCanvasComponent({
                   }
                 }
               }
-              if (stamp.shape === "round") {
-                loadedBox.set({
-                  left: printX + printW / 2, top: printY + printH / 2,
-                  originX: "center", originY: "center",
-                  radius: printW / 2, fill: "#ffffff", stroke: "#d1d5db",
-                });
-              } else {
-                loadedBox.set({
-                  left: printX + printW / 2, top: printY + printH / 2,
-                  originX: "center", originY: "center",
-                  width: printW, height: printH, fill: "#ffffff", stroke: "#d1d5db",
-                });
-              }
+              loadedBox.set({
+                left: printX + printW / 2, top: printY + printH / 2,
+                originX: "center", originY: "center",
+                width: printW, height: printH, fill: "#ffffff", stroke: "#d1d5db",
+              });
             }
             restoreCustomProps();
           }
@@ -1682,9 +1305,7 @@ export function StampCanvasComponent({
           canvas.remove(obj);
         }
 
-        // Respect maxLines constraint (not for signs)
-        const isSignLocal = stamp.category === "signs";
-        const effectiveLines = isSignLocal ? lines : lines.slice(0, stamp.maxLines);
+        const effectiveLines = lines;
         const lineCount = effectiveLines.length;
         const lineHeight = printH / (lineCount + 1);
 
@@ -1725,16 +1346,12 @@ export function StampCanvasComponent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialized, dims]);
 
-  const isSign = stamp.category === "signs";
-
   return (
     <div ref={containerRef} className="w-full h-full flex flex-col items-center justify-center">
       {dims && (
         <>
           <div className="text-xs text-gray-400 pointer-events-none select-none text-center mb-1">
-            {isSign
-              ? `Επιφάνεια χάραξης ${stamp.widthMm}×${stamp.heightMm}mm`
-              : `Περιοχή αποτύπωσης ${stamp.widthMm}×${stamp.heightMm}mm`}
+            {`Περιοχή σχεδίασης ${widthPx}×${heightPx}px`}
           </div>
           <div
             className="relative mx-auto"

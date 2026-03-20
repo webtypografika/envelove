@@ -17,9 +17,8 @@ export interface FontInfo {
 interface EditorToolbarProps {
   canvasRef: CanvasRef | null;
   activeObject: FabricObject | null;
-  stampId: string;
-  isRound: boolean;
-  maxLines: number;
+  productId?: string;
+  isRound?: boolean;
   fontData?: FontInfo[];
   previewColor?: string;
   /** Show "load from another model" — admin only */
@@ -29,13 +28,13 @@ interface EditorToolbarProps {
 export function EditorToolbar({
   canvasRef,
   activeObject,
-  stampId,
-  isRound,
-  maxLines,
+  productId,
+  isRound = false,
   fontData,
   previewColor,
   showTemplateImport,
 }: EditorToolbarProps) {
+  const stampId = productId || "";
   const isText = activeObject?.type === "text" || activeObject?.type === "i-text";
   const isCurved = !!(activeObject as any)?._isCurvedText;
   // Show text formatting controls for both regular text and curved text

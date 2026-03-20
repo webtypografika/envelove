@@ -4,6 +4,8 @@ export interface CartItem {
   quantity: number;
   paperType: string | null;
   customText: string | null;
+  designSvg: string | null;
+  canvasJson: string | null;
   unitPrice: number;
 }
 
@@ -22,6 +24,8 @@ export async function addToCart(item: {
   quantity?: number;
   paperType?: string;
   customText?: string;
+  designSvg?: string;
+  canvasJson?: string;
   unitPrice: number;
 }): Promise<Cart> {
   const res = await fetch("/api/cart/items", {

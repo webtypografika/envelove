@@ -64,6 +64,8 @@ export const cartItemDb = {
     quantity?: number;
     paperType?: string | null;
     customText?: string | null;
+    designSvg?: string | null;
+    canvasJson?: string | null;
     unitPrice: number;
   }): Promise<CartItem> {
     return prisma.cartItem.create({
@@ -74,6 +76,8 @@ export const cartItemDb = {
         quantity: data.quantity ?? 1,
         paperType: data.paperType ?? null,
         customText: data.customText ?? null,
+        designSvg: data.designSvg ?? null,
+        canvasJson: data.canvasJson ?? null,
         unitPrice: data.unitPrice,
       },
     });

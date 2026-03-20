@@ -114,6 +114,8 @@ model CartItem {
   quantity    Int     @default(1)
   paperType   String? // smooth, cotton, laid, kraft
   customText  String? // JSON with names, date, venue, etc.
+  designSvg   String? // SVG of the design
+  canvasJson  String? // Fabric.js JSON for re-editing
   unitPrice   Float
 
   cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
@@ -177,6 +179,8 @@ model OrderItem {
   quantity    Int     @default(1)
   paperType   String?
   customText  String?
+  designSvg   String?
+  canvasJson  String?
   unitPrice   Float
   totalPrice  Float
 

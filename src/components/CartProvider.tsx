@@ -14,6 +14,8 @@ interface CartContextType {
     quantity?: number;
     paperType?: string;
     customText?: string;
+    designSvg?: string;
+    canvasJson?: string;
     unitPrice: number;
   }) => Promise<void>;
   updateItem: (id: string, quantity: number) => Promise<void>;

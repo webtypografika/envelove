@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
   const sessionId = await getSessionId();
   const body = await req.json();
 
-  const { productId, quantity, paperType, customText, unitPrice } = body;
+  const { productId, quantity, paperType, customText, designSvg, canvasJson, unitPrice } = body;
 
   if (!productId || unitPrice == null) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -23,6 +23,8 @@ export async function POST(req: NextRequest) {
     quantity: quantity ?? 1,
     paperType: paperType ?? null,
     customText: customText ?? null,
+    designSvg: designSvg ?? null,
+    canvasJson: canvasJson ?? null,
     unitPrice,
   });
 

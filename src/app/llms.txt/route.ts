@@ -3,7 +3,7 @@ import { blogPosts } from "@/data/blog-posts";
 export function GET() {
   const blogLinks = blogPosts
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .map((p) => `- [${p.title}](https://www.envelove.gr/blog/${p.slug}): ${p.description}`)
+    .map((p) => `- [${p.title}](https://www.envelove.gr/blog/${p.slug}): ${p.excerpt}`)
     .join("\n");
 
   const content = `# Envelove.gr — Προσκλητήρια Online σε Πραγματικό Χρόνο

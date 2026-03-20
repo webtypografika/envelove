@@ -21,16 +21,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const url = `https://www.envelove.gr/blog/${slug}`;
   return {
     title: post.title,
-    description: post.description,
+    description: post.excerpt,
     keywords: post.keywords,
     alternates: { canonical: url },
     openGraph: {
       title: post.title,
-      description: post.description,
+      description: post.excerpt,
       url,
       type: "article",
       publishedTime: post.date,
-      modifiedTime: post.modified,
+      modifiedTime: post.date,
       locale: "el_GR",
       images: [
         {
@@ -98,15 +98,6 @@ export default async function BlogPostPage({ params }: PageProps) {
                 day: "numeric",
               })}
             </span>
-            {post.modified && (
-              <span className="text-gray-400">
-                — Ενημ.{" "}
-                {new Date(post.modified).toLocaleDateString("el-GR", {
-                  year: "numeric",
-                  month: "long",
-                })}
-              </span>
-            )}
             <span className="text-gray-300">|</span>
             <span>{post.author}</span>
             <span className="text-gray-300">|</span>
@@ -176,9 +167,9 @@ export default async function BlogPostPage({ params }: PageProps) {
               "@context": "https://schema.org",
               "@type": "Article",
               headline: post.title,
-              description: post.description,
+              description: post.excerpt,
               datePublished: post.date,
-              dateModified: post.modified || post.date,
+              dateModified: post.date,
               author: { "@type": "Person", name: post.author || "Envelove.gr" },
               publisher: {
                 "@type": "Organization",

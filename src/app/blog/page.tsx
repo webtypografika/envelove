@@ -50,18 +50,8 @@ export default function BlogPage() {
                   month: "long",
                   day: "numeric",
                 })}
-                {post.modified && (
-                  <span className="ml-2 text-gray-400">
-                    (ενημ.{" "}
-                    {new Date(post.modified).toLocaleDateString("el-GR", {
-                      year: "numeric",
-                      month: "short",
-                    })}
-                    )
-                  </span>
-                )}
               </p>
-              <p className="text-gray-600 text-sm">{post.description}</p>
+              <p className="text-gray-600 text-sm">{post.excerpt}</p>
             </Link>
           </article>
         ))}

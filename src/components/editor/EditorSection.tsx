@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 const InvitationEditor = dynamic(
-  () => import("./InvitationEditor").then((m) => ({ default: m.InvitationEditor })),
+  () => import("./StampEditor").then((m) => ({ default: m.InvitationEditor })),
   {
     ssr: false,
     loading: () => (
@@ -19,8 +19,10 @@ const InvitationEditor = dynamic(
 
 interface EditorSectionProps {
   productName: string;
+  productId: string;
+  unitPrice: number;
 }
 
-export function EditorSection({ productName }: EditorSectionProps) {
-  return <InvitationEditor productName={productName} />;
+export function EditorSection({ productName, productId, unitPrice }: EditorSectionProps) {
+  return <InvitationEditor productName={productName} productId={productId} unitPrice={unitPrice} />;
 }
